@@ -1,0 +1,910 @@
+{
+  "title": "Newcomer's Week at Atlas",
+  "release": "instant",
+  "scoring": {
+    "start": 100,
+    "hint": 5,
+    "wrong": 2,
+    "exam_wrong": 4,
+    "ranks": [
+      {
+        "min": 90,
+        "title": "Senior Detective"
+      },
+      {
+        "min": 70,
+        "title": "Detective"
+      },
+      {
+        "min": 0,
+        "title": "Trainee Detective"
+      }
+    ]
+  },
+  "styles": [
+    {
+      "max_traps": 0,
+      "title": "Cool-headed analyst: facts come first"
+    },
+    {
+      "max_traps": 2,
+      "title": "Detective with a gut feeling: you trust people but check the facts"
+    },
+    {
+      "max_traps": 5,
+      "title": "Team player: you believe in people — and now you know where to check"
+    }
+  ],
+  "ui": {
+    "ask_name": "Welcome to Atlas! What's your name?",
+    "name_invalid": "A bit shorter, please — just the name I should call you.",
+    "game_intro": "{name}, welcome to “Newcomer's Week at Atlas”: five days, five investigations.\n\nYou start with {score} points. A hint (/hint) costs {hint_cost}, a wrong answer costs {wrong_cost}, a mistake in the final test costs {exam_cost}.\n\n/chapters — chapters, /dossier — your dossier, /team — your colleagues. Let's go!",
+    "next": "Next ▶️",
+    "chapter_header": "📖 <b>{title}</b>\n<i>{day}</i>",
+    "facts_title": "📁 <b>Added to your dossier:</b>",
+    "chapter_done": "Chapter complete! Points: <b>{score}</b>.",
+    "next_chapter_button": "▶️ {title}",
+    "menu_button": "📚 All chapters",
+    "menu_title": "📚 <b>Newcomer's Week at Atlas</b>\n✅ done · ▶️ available · 🔒 locked",
+    "menu_line": "{icon} {title} — {day} · {focus}",
+    "locked": "This chapter is still locked 🔒 Finish the previous one first.",
+    "replay_note": "🔁 Replaying a chapter: points and dossier stay the same.",
+    "penalty": "<i>−{n} {points}</i>",
+    "points_forms": [
+      "point",
+      "points"
+    ],
+    "hint_none": "Hints work inside a chapter. Open /chapters",
+    "hint_missing": "No hint for this step — you've got this!",
+    "wrong_default": "Not quite. Try again.",
+    "use_buttons": "Use the buttons under the messages. Stuck? /hint (−{hint_cost})",
+    "start_existing": "{name}, you already have progress. Continue or start over? Starting over resets your points and dossier.",
+    "continue_button": "▶️ Continue",
+    "reset_button": "🔄 Start over",
+    "dossier_title": "📁 <b>DOSSIER</b>",
+    "dossier_name": "Detective: {name}",
+    "dossier_score": "Points: <b>{score}</b>",
+    "dossier_empty": "Nothing yet: the dossier grows at the end of every chapter.",
+    "postcards_title": "✉️ <b>The Ghost's postcards</b>",
+    "exam_counter": "📝 Question {n} of {total}",
+    "exam_right": "✅ Correct!",
+    "exam_wrong": "❌ Wrong. The right answer: {answer}",
+    "exam_result": "Test finished: {right} of {total}.",
+    "final_title": "📁 <b>FINAL DOSSIER</b>",
+    "final_score": "Points: <b>{score}/100</b>\nRank: <b>{rank}</b>",
+    "certificate": "🏅 <b>{name}</b> has completed a week of investigations at Atlas.\nRank: {rank}. Points: {score}/100",
+    "restart_button": "🔄 Play again",
+    "focus": {
+      "connection": "People",
+      "compliance": "Rules",
+      "clarification": "Roles",
+      "culture": "Culture"
+    },
+    "debrief": "🧠 <b>Debrief</b>\n\n{verdict}\n\n{explain}\n\n📌 <b>Atlas rule:</b> {rule}",
+    "person_card": "{emoji} <b>{name}</b>, {role}\n{about}\n<i>Traits: {traits}</i>",
+    "team_title": "👥 <b>The Atlas team</b>",
+    "team_empty": "You haven't met anyone yet. Start the game: /chapters",
+    "team_added": "👥 New cards in /team: {names}",
+    "style_line": "Play style: <b>{style}</b>",
+    "style_note": "<i>This is a play style, not a psychological test.</i>",
+    "traps_title": "🧠 <b>Traps of the week</b>",
+    "trap_caught": "⚠️ {trap} — caught",
+    "trap_avoided": "✅ {trap} — avoided"
+  },
+  "people": {
+    "irina": {
+      "emoji": "👩‍💼",
+      "name": "Irina Sokolova",
+      "role": "HR",
+      "about": "At Atlas for 6 years. Arrives by 8:00 and puts the kettle on first thing.",
+      "traits": [
+        "punctual",
+        "caring",
+        "plans everything ahead"
+      ]
+    },
+    "mark": {
+      "emoji": "👨‍💻",
+      "name": "Mark Lebedev",
+      "role": "IT and access",
+      "about": "At Atlas for 2 years. Works from home on Monday mornings.",
+      "traits": [
+        "calm",
+        "a man of few words",
+        "loves rules"
+      ]
+    },
+    "olga": {
+      "emoji": "👩‍💼",
+      "name": "Olga Kravets",
+      "role": "sales",
+      "about": "At Atlas for 4 years. Spends Monday mornings in client meetings. Phone: Android.",
+      "traits": [
+        "life of the party",
+        "emotional",
+        "always in a hurry"
+      ]
+    },
+    "timur": {
+      "emoji": "🧑‍🚀",
+      "name": "Timur Garin",
+      "role": "project lead",
+      "about": "Leads the Atlas One project and the Nordwind account.",
+      "traits": [
+        "idea generator",
+        "energetic",
+        "forgets formalities"
+      ]
+    },
+    "vera": {
+      "emoji": "👩‍🎨",
+      "name": "Vera Lee",
+      "role": "designer",
+      "about": "Designs what the Atlas One watch will look like.",
+      "traits": [
+        "quiet",
+        "attentive",
+        "avoids arguments"
+      ]
+    },
+    "pavel": {
+      "emoji": "🎩",
+      "name": "Pavel Vetrov",
+      "role": "director",
+      "about": "Founded Atlas in 2014. His office is on the 6th floor. Invented the Ghost of Atlas.",
+      "traits": [
+        "curious",
+        "loves games",
+        "loves traditions"
+      ]
+    }
+  },
+  "chapters": [
+    {
+      "id": "ch1",
+      "title": "Chapter 1. “The Secret Sender”",
+      "day": "Monday",
+      "focus": "connection",
+      "ghost_ask": "Remember how many years Irina has worked at Atlas.",
+      "steps": [
+        {
+          "type": "message",
+          "text": "{name}, it's Monday, 9:00 a.m., your first day at work. On the desk by the window there's a gift box: a company mug, a notebook and an unsigned note:\n\n<i>“Welcome! Find me before lunch and you'll learn the office's biggest secret.”</i>\n\nWhich of your colleagues left the gift? Start by examining the desk.",
+          "button": "Examine the desk"
+        },
+        {
+          "type": "explore",
+          "text": "🪟 <b>The desk by the window</b>\n\nThere are three things on the desk. What do you examine?",
+          "items": [
+            {
+              "id": "mug",
+              "button": "☕ Mug",
+              "text": "Written in marker on the bottom of the mug: <b>ORION-3</b>. Looks like the name of a meeting room.",
+              "reveal": {
+                "id": "under_mug",
+                "button": "Lift the mug",
+                "text": "Under the mug there's a folded slip of paper:",
+                "secret": "“Hint: I've worked here longer than anyone else you'll meet today.”"
+              }
+            },
+            {
+              "id": "notebook",
+              "button": "📓 Notebook",
+              "text": "On the first page there's a list, “Who to ask”:\n• laptop and access — Mark\n• vacation and paperwork — Irina\n• clients and meetings — Olga"
+            },
+            {
+              "id": "box",
+              "button": "📦 Box",
+              "text": "At the bottom of the box there's a laptop charger with a sticker that says “M.”"
+            }
+          ],
+          "done": "Looks like there's nothing else on the desk. Time to find out who works here.",
+          "button": "Meet your colleagues",
+          "hint": "Examine every item, and don't forget to lift the mug."
+        },
+        {
+          "type": "message",
+          "auto": true,
+          "text": [
+            "👥 The suspects. Meet the team:"
+          ],
+          "people": [
+            "irina",
+            "mark",
+            "olga"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "Quick check: your work laptop won't turn on. Who do you go to?",
+          "options": [
+            {
+              "id": "irina",
+              "label": "Irina"
+            },
+            {
+              "id": "mark",
+              "label": "Mark"
+            },
+            {
+              "id": "olga",
+              "label": "Olga"
+            }
+          ],
+          "correct": "mark",
+          "wrong": "Take a look at the notebook 😉",
+          "right": "Right, Mark it is! Now let's check the work portal.",
+          "hint": "The answer is in the notebook."
+        },
+        {
+          "type": "lock",
+          "prompt": "🔒 <b>AtlasNet</b> — the Atlas work portal\n\nThe portal asks for a password. There's a hint somewhere on your desk.\n\nType the password as a message.",
+          "passwords": [
+            "ORION3",
+            "ОРИОН3"
+          ],
+          "wrong": "⛔ Access denied. Check the things on your desk again.",
+          "success": "🔓 <b>AtlasNet</b> → “Newcomers” section → Page history\n\n• Today 8:15, <code>i.sokolova</code>: added “{name} — desk by the window, welcome box ready”\n• Last login <code>m.lebedev</code>: yesterday, 19:02\n• Meeting room “Orion-3” today 8:10–8:40, booked by: <code>i.sokolova</code>, purpose: “preparing a gift”",
+          "button": "Name the secret sender",
+          "hint": "The password is written on the bottom of the mug — just without the hyphen."
+        },
+        {
+          "type": "choice",
+          "question": "🕵️ Who left the gift?",
+          "options": [
+            {
+              "id": "irina",
+              "label": "Irina"
+            },
+            {
+              "id": "mark",
+              "label": "Mark",
+              "wrong": "The charger with the “M.” sticker is a false lead. Mark is working from home today, and his last portal login was yesterday evening. Try again.",
+              "trap": "Confirmation bias"
+            },
+            {
+              "id": "olga",
+              "label": "Olga",
+              "wrong": "Olga has been with clients since morning, and she's been at Atlas for 4 years — not the longest. Try again."
+            }
+          ],
+          "correct": "irina",
+          "hint": "Who has been at Atlas the longest? And who was in the office at 8:15?"
+        },
+        {
+          "type": "message",
+          "auto": true,
+          "text": "🎉 Case closed, {name}! It was Irina: she has been at Atlas the longest (6 years), at 8:15 she updated the newcomers page and booked the “Orion-3” meeting room to prepare the gift.\n\nThe office's biggest secret: the coffee machine on the 3rd floor makes the best cappuccino if you press two buttons at the same time ☕"
+        },
+        {
+          "type": "debrief",
+          "caught": "You blamed Mark first. That's confirmation bias: we see the letter “M.” on the charger, and from then on we only notice what confirms our first guess.",
+          "avoided": "The charger with the “M.” didn't throw you off. You resisted confirmation bias: when the first clue “explains everything”, we stop looking for the rest.",
+          "explain": "In a new team it's easy to label someone based on a single detail. Collect the facts first, then draw conclusions.",
+          "rule": "Not sure who's responsible for what? Open /team or ask Irina."
+        }
+      ],
+      "facts": [
+        "Your desk is by the window",
+        "Laptop and access — Mark Lebedev (IT)",
+        "Vacation and paperwork — Irina Sokolova (HR, 6 years at Atlas)",
+        "Clients and meetings — Olga Kravets (sales)",
+        "Meeting room “Orion-3” — 3rd floor",
+        "Coffee machine on the 3rd floor: press two buttons at once ☕"
+      ],
+      "postcard": "✉️ There's one more postcard on your desk — green ink, no signature:\n\n<i>“A good start. Remember how many years Irina has worked at Atlas. It will come in handy. — The Ghost of Atlas”</i>"
+    },
+    {
+      "id": "ch2",
+      "title": "Chapter 2. “The Missing Prototype”",
+      "day": "Tuesday",
+      "focus": "compliance",
+      "ghost_ask": "Remember the last digit of the year Atlas was founded.",
+      "steps": [
+        {
+          "type": "message",
+          "text": "Tuesday, 9:10. Timur Garin, the project lead, bursts into the open space:\n\n<i>“The Atlas One watch prototype is gone from the Vega lab! We're showing it to our client Nordwind at 12:00!”</i>\n\nAtlas has been making smartwatches since 2014, and this is the first prototype of the new model. The lab is on the 5th floor.",
+          "button": "To the lab"
+        },
+        {
+          "type": "explore",
+          "text": "🔬 <b>The Vega lab</b>, 5th floor\n\nWhat do you examine?",
+          "items": [
+            {
+              "id": "safe",
+              "button": "🗄 Safe",
+              "text": "Open and empty. A sticker on the door: “Equipment is issued only via a request in AtlasNet → Equipment”."
+            },
+            {
+              "id": "board",
+              "button": "📋 Board",
+              "text": "Today's plan:\n• 7:55 — put the prototype on charge (V. Lee)\n• 12:00 — demo for Nordwind, Orion-3 meeting room (T. Garin)"
+            },
+            {
+              "id": "station",
+              "button": "🔌 Charging station",
+              "text": "Empty and blinking. It has an “Atlas One” sticker on it."
+            },
+            {
+              "id": "bin",
+              "button": "🗑 Wastebasket",
+              "text": "There's a crumpled sheet of paper in the wastebasket.",
+              "reveal": {
+                "id": "paper",
+                "button": "Unfold the crumpled sheet",
+                "text": "Handwritten on the sheet:",
+                "secret": "“Timur, the client is coming at 11:00, start preparing early. — P.V.”"
+              }
+            }
+          ],
+          "done": "Clues collected. Time to question the witnesses.",
+          "button": "Question the witnesses",
+          "hint": "Unfold the sheet from the wastebasket."
+        },
+        {
+          "type": "message",
+          "text": [
+            "🗣 <b>Timur Garin</b>: “I came in at 7:45 and went straight to Orion-3 to set up the screen. I haven't been to the lab today.”",
+            "🗣 <b>Vera Lee</b>, designer: “At 7:55 I put the prototype on charge, and at 7:58 I went down to the Luna café on the first floor. I came back at 8:30 and it was gone.”",
+            "🗣 <b>Nina</b>, cleaning staff: “I was cleaning at 8:20. The station was blinking and there was nothing on it.”"
+          ],
+          "button": "Check the access log",
+          "meet": [
+            "timur",
+            "vera"
+          ]
+        },
+        {
+          "type": "lock",
+          "prompt": [
+            "💬 <b>Mark</b>: “The access log is password-protected. The password is the lab's name and the year Atlas was founded, with no space.”",
+            "🔒 <b>AtlasNet → Access log</b>\n\nType the password as a message."
+          ],
+          "passwords": [
+            "VEGA2014",
+            "ВЕГА2014"
+          ],
+          "wrong": "⛔ Wrong password.",
+          "success": "🔓 <b>Vega lab, today:</b>\n<code>7:55 in  — V. Lee\n7:58 out — V. Lee\n8:05 in  — T. Garin\n8:07 out — T. Garin\n8:20 in  — Cleaning</code>",
+          "hint": "The lab's name is in the opening, and so is the year."
+        },
+        {
+          "type": "choice",
+          "question": "🕵️ Who took the prototype?",
+          "options": [
+            {
+              "id": "vera",
+              "label": "Vera",
+              "wrong": "Vera left at 7:58, while the prototype was still on charge. Other people entered the lab after her.",
+              "trap": "Anchoring"
+            },
+            {
+              "id": "timur",
+              "label": "Timur"
+            },
+            {
+              "id": "nina",
+              "label": "Nina",
+              "wrong": "At 8:20 the station was already empty."
+            }
+          ],
+          "correct": "timur",
+          "right": "Right! Between 7:58 and 8:20 only Timur entered the lab — even though he said he hadn't.",
+          "hint": "Compare the entries and exits with the time the station went empty."
+        },
+        {
+          "type": "choice",
+          "question": "📍 Where is the prototype now?",
+          "options": [
+            {
+              "id": "director",
+              "label": "The director's safe",
+              "wrong": "The prototype is needed for the 12:00 demo. Why would Timur hide it with the director?"
+            },
+            {
+              "id": "orion",
+              "label": "Orion-3 meeting room"
+            },
+            {
+              "id": "luna",
+              "label": "The Luna café",
+              "wrong": "Vera went to the café, but Timur took the prototype. Where was he rushing this morning?"
+            },
+            {
+              "id": "bag",
+              "label": "Vera's bag",
+              "wrong": "Vera left the lab while the prototype was still there."
+            }
+          ],
+          "correct": "orion",
+          "hint": "Look at the board: where is the demo?"
+        },
+        {
+          "type": "message",
+          "auto": true,
+          "text": "The prototype is in Orion-3, connected to the screen. Timur blushes: <i>“The director asked me to start early. I grabbed the prototype and in the rush forgot about the request — and that I'd said I hadn't been to the lab.”</i>"
+        },
+        {
+          "type": "debrief",
+          "caught": "You suspected Vera. That's anchoring: the first fact (“Vera was the last to touch the prototype”) becomes an anchor, and we fit everything else around it.",
+          "avoided": "You didn't get stuck on the first fact, “Vera was the last to touch the prototype”, and you checked the log. That's how you beat anchoring.",
+          "explain": "A second trap was at work here too — the halo effect: you want to take an energetic project lead at his word. But the access log showed that Timur was in the lab.",
+          "rule": "Equipment — only via a request in AtlasNet → Equipment."
+        }
+      ],
+      "facts": [
+        "Atlas has been making smartwatches since 2014; founder — Pavel Vetrov",
+        "Vega lab — 5th floor, Luna café — 1st floor",
+        "Equipment — only via a request in AtlasNet",
+        "Timur Garin — project lead, Vera Lee — designer"
+      ],
+      "postcard": "✉️ A new postcard on your desk — green ink, no signature:\n\n<i>“Not bad. Remember the last digit of the year Atlas was founded. — The Ghost of Atlas”</i>"
+    },
+    {
+      "id": "ch3",
+      "title": "Chapter 3. “The Moved Deadline”",
+      "day": "Wednesday",
+      "focus": "clarification",
+      "ghost_ask": "Remember what time Olga's plane landed.",
+      "steps": [
+        {
+          "type": "message",
+          "text": "Wednesday, 9:00. Olga Kravets writes in the team chat:\n\n<i>“Who moved the Nordwind mailing launch from Friday to TODAY 18:00?! The tracker says it was me. But I didn't do it!”</i>\n\nTimur clutches his head: there's no way to make it in one day.",
+          "button": "Examine Olga's desk"
+        },
+        {
+          "type": "explore",
+          "text": "💼 <b>Olga's workplace</b>\n\nOlga said you can take a look. What do you examine?",
+          "items": [
+            {
+              "id": "monitor",
+              "button": "🖥 Monitor",
+              "text": "The monitor is off. Its frame is covered with to-do stickers.",
+              "reveal": {
+                "id": "under_monitor",
+                "button": "Look under the monitor",
+                "secret": "A sticker: “password: Olga2020!”",
+                "followup": "⚠️ Never store a password like this. Remember that."
+              }
+            },
+            {
+              "id": "phone",
+              "button": "📱 Phone",
+              "text": "Android. A notification on the lock screen: “Airplane mode off — 06:41”."
+            },
+            {
+              "id": "bag",
+              "button": "👜 Bag",
+              "text": "A boarding pass: flight AT 274, departure 01:05, landing 06:30."
+            },
+            {
+              "id": "notebook",
+              "button": "📓 Notebook",
+              "text": "A note from yesterday, 22:40: “Got an email ‘Atlas: change your password urgently’. Followed the link, changed it.”"
+            }
+          ],
+          "done": "Looks like that's everything. Now — the tracker.",
+          "button": "Check the tracker",
+          "hint": "Look under the monitor and in the bag."
+        },
+        {
+          "type": "lock",
+          "prompt": [
+            "💬 <b>Timur</b>: “Change history is available to project leads only. The password is the name of the café on the first floor and the floor number of the Orion meeting room, with no space.”",
+            "🔒 <b>AtlasNet → Tracker → Change history</b>\n\nType the password as a message."
+          ],
+          "passwords": [
+            "LUNA3",
+            "ЛУНА3"
+          ],
+          "wrong": "⛔ Wrong password.",
+          "success": "🔓 Task “Nordwind mailing launch” → History:\n• Deadline: Fri 18:00 → Wed 18:00. User <code>o.kravets</code>, today 02:14\n\nLogins of <code>o.kravets</code>:\n• yesterday 18:30 — Android, Atlas office\n• today 02:14 — iPhone, Warsaw\n• today 07:20 — Android, airport",
+          "hint": "The café is from chapter 2. Which floor is “Orion” on?"
+        },
+        {
+          "type": "choice",
+          "question": "🕵️ Who moved the deadline?",
+          "options": [
+            {
+              "id": "olga",
+              "label": "Olga",
+              "wrong": "At 02:14 Olga was on a plane: departure 01:05, landing 06:30. And she has an Android, not an iPhone.",
+              "trap": "Fundamental attribution error"
+            },
+            {
+              "id": "timur",
+              "label": "Timur",
+              "wrong": "The change was made under Olga's login, not Timur's."
+            },
+            {
+              "id": "mark",
+              "label": "Mark",
+              "wrong": "The login came from Warsaw, from an unknown device. Mark has nothing to do with it."
+            },
+            {
+              "id": "stranger",
+              "label": "A stranger using Olga's login"
+            }
+          ],
+          "correct": "stranger",
+          "right": "Right: a stranger logged in as Olga — from Warsaw, on an iPhone.",
+          "hint": "Compare the time of the change with Olga's flight."
+        },
+        {
+          "type": "choice",
+          "question": "🔑 How did the intruder get the password?",
+          "options": [
+            {
+              "id": "sticker",
+              "label": "Saw the sticker",
+              "wrong": "The intruder was in Warsaw and couldn't have seen the sticker. But the sticker is still a bad idea."
+            },
+            {
+              "id": "email",
+              "label": "Via the “change your password” email"
+            },
+            {
+              "id": "guess",
+              "label": "Guessed it",
+              "wrong": "Look in Olga's notebook."
+            }
+          ],
+          "correct": "email",
+          "right": "Right: Olga followed the link from a fake email and typed in her password herself.",
+          "hint": "What did Olga write down yesterday at 22:40?"
+        },
+        {
+          "type": "message",
+          "auto": true,
+          "text": "You tell Mark. He blocks the login from Warsaw, and Timur moves the deadline back to Friday.\n\n📌 Atlas rules:\n— only the project lead changes task deadlines;\n— noticed a strange login? Message Mark right away and change your password;\n— never write passwords on stickers."
+        },
+        {
+          "type": "debrief",
+          "caught": "You decided Olga moved the deadline herself. That's the fundamental attribution error: we explain an event by a person's character (“she's always rushing and mixing things up”) rather than by the circumstances.",
+          "avoided": "You didn't blame it all on Olga's character, even though she's emotional and writes in caps. You checked the circumstances: the flight, the device, the login city.",
+          "explain": "When something goes wrong, first check what happened — and only then who's to blame.",
+          "rule": "Only the project lead changes task deadlines. Strange login — go to Mark right away."
+        }
+      ],
+      "facts": [
+        "Tasks and deadlines — in AtlasNet → Tracker",
+        "Only the project lead changes deadlines",
+        "Strange login or email — go to Mark right away",
+        "Olga was back from a business trip; her plane landed at 6:30"
+      ],
+      "postcard": "✉️ Another postcard on your desk — green ink, no signature:\n\n<i>“A sharp eye. Remember what time Olga's plane landed. — The Ghost of Atlas”</i>"
+    },
+    {
+      "id": "ch4",
+      "title": "Chapter 4. “A Letter from the Director”",
+      "day": "Thursday",
+      "focus": "compliance",
+      "ghost_ask": "Remember how many of the three emails were fake.",
+      "steps": [
+        {
+          "type": "message",
+          "text": "Thursday, 10:00. Mark gathers everyone:\n\n<i>“Olga's intruder hasn't given up. Today everyone got emails ‘from the director’ and ‘from IT’. Check your inbox and find the fakes.\nOur real address always ends with @atlas.example”</i>",
+          "button": "Open the inbox"
+        },
+        {
+          "type": "explore",
+          "text": "📬 <b>AtlasNet Mail</b> — inbox (3)\n\nWhich email do you open?",
+          "items": [
+            {
+              "id": "mail1",
+              "button": "✉️ Email 1",
+              "text": "<b>From:</b> <code>pavel.vetrov@atlas.example</code>\n<b>Subject:</b> Friday pizza 🍕\n\nTomorrow at 18:00 on the 6th floor — pizza for everyone who survived their first week."
+            },
+            {
+              "id": "mail2",
+              "button": "✉️ Email 2",
+              "text": "<b>From:</b> <code>pavel.vetrov@atIas.example</code>\n<b>Subject:</b> URGENT: confirm your password by 12:00\n\nFollow the link and enter your login and password, or your access will be blocked.",
+              "reveal": {
+                "id": "mail2_details",
+                "button": "Show email details",
+                "secret": "Replies go to: helpdesk@warsaw-mail.example. And look closely at the letter after “at” in the address: it's a capital I, not an l."
+              }
+            },
+            {
+              "id": "mail3",
+              "button": "✉️ Email 3",
+              "text": "<b>From:</b> <code>it-support@atlas.example</code>\n<b>Subject:</b> Scheduled AtlasNet update\n\nOn Saturday from 10:00 to 12:00 AtlasNet will be unavailable. We never ask for your password. Notice number: 4471."
+            }
+          ],
+          "done": "All emails read. Now mark which ones are real and which are phishing.",
+          "button": "Label the emails",
+          "hint": "Open all three emails and the details of the second one."
+        },
+        {
+          "type": "classify",
+          "text": "🏷 Label each email:\n1 — “Friday pizza 🍕”\n2 — “URGENT: confirm your password by 12:00”\n3 — “Scheduled AtlasNet update”",
+          "labels": [
+            {
+              "id": "real",
+              "label": "Real"
+            },
+            {
+              "id": "phish",
+              "label": "Phishing"
+            }
+          ],
+          "objects": [
+            {
+              "short": "1",
+              "correct": "real",
+              "wrong": "The address is correct and nothing is being asked of you."
+            },
+            {
+              "short": "2",
+              "correct": "phish",
+              "wrong": "Look at the email details."
+            },
+            {
+              "short": "3",
+              "correct": "real",
+              "wrong": "The address is correct, and IT says outright that they never ask for your password."
+            }
+          ],
+          "done": "All emails labeled correctly! The fake should go to Mark.",
+          "button": "Report phishing",
+          "hint": "Compare the sender addresses letter by letter."
+        },
+        {
+          "type": "lock",
+          "prompt": "🔒 <b>AtlasNet → “Report phishing”</b>\n\nThe form asks for the notice number from the real IT email. Type it as a message.",
+          "passwords": [
+            "4471"
+          ],
+          "wrong": "⛔ No such number.",
+          "success": "✅ Report sent to Mark.",
+          "hint": "The number is in the IT email."
+        },
+        {
+          "type": "choice",
+          "question": "An email asks for your password. What do you do?",
+          "options": [
+            {
+              "id": "reply",
+              "label": "Reply with my password",
+              "wrong": "Neither IT nor the director ever asks for a password. Replying hands your access to the intruder.",
+              "trap": "Pressure of authority and urgency"
+            },
+            {
+              "id": "click",
+              "label": "Follow the link to check",
+              "wrong": "That's exactly how Olga gave away her password. Never open links from suspicious emails.",
+              "trap": "Pressure of authority and urgency"
+            },
+            {
+              "id": "forward",
+              "label": "Don't open the link, forward it to Mark"
+            }
+          ],
+          "correct": "forward",
+          "right": "Right! Don't touch the link — send the email to Mark."
+        },
+        {
+          "type": "message",
+          "auto": true,
+          "text": "Mark: <i>“Report received. The fake domain is blocked, and Olga now has two-factor authentication. The intruder was an outsider — none of our people were involved. The link led to the same place the login to Olga's account came from — Warsaw.”</i>"
+        },
+        {
+          "type": "debrief",
+          "caught": "You were ready to open the link. That's exactly what scammers count on: the email pulls three levers of influence at once.",
+          "avoided": "You didn't give in to the email's pressure. And it was pulling three levers of influence at once.",
+          "explain": "Cialdini's levers of influence:\n1. Authority — an email “from the director”.\n2. Urgency — “by 12:00”.\n3. Scarcity and fear of loss — “or your access will be blocked”.\nThe harder an email rushes and scares you, the more carefully you should check the address.",
+          "rule": "IT never asks for your password. Suspicious email — forward it to Mark."
+        }
+      ],
+      "facts": [
+        "The real address is only @atlas.example",
+        "IT never asks for your password",
+        "Suspicious email — don't open links, forward it to Mark",
+        "Turn on two-factor authentication"
+      ],
+      "postcard": "✉️ Yet another postcard on your desk — green ink, no signature:\n\n<i>“No fake gets past you. Remember how many of the three emails were fake. — The Ghost of Atlas”</i>"
+    },
+    {
+      "id": "ch5",
+      "title": "Chapter 5. “The Ghost of Atlas”",
+      "day": "Friday",
+      "focus": "culture",
+      "steps": [
+        {
+          "type": "message",
+          "text": "Friday, 17:30. On your desk there's an envelope with a wax seal, and inside, a postcard in green ink:\n\n<i>“You found the sender, the prototype, the intruder and the fake. One last question remains: who am I?\nMy safe is in the director's office on the 6th floor. The code is the four numbers I asked you to remember, in order. — The Ghost of Atlas”</i>",
+          "button": "Go up to the 6th floor"
+        },
+        {
+          "type": "explore",
+          "text": "🚪 <b>The director's office</b>, 6th floor\n\nWhat do you examine?",
+          "items": [
+            {
+              "id": "shelf",
+              "button": "📚 Bookshelf",
+              "text": "A book, “The History of Atlas”: “The company was founded by Pavel Vetrov in 2014. The first watches were assembled by three people in a kitchen.”"
+            },
+            {
+              "id": "wall",
+              "button": "🖼 Wall",
+              "text": "A photo of the first team, 2014. The caption: “Atlas, day one”."
+            },
+            {
+              "id": "desk",
+              "button": "🗂 Desk",
+              "text": "A massive desk with nothing extra on it. It has a drawer.",
+              "reveal": {
+                "id": "drawer",
+                "button": "Open the desk drawer",
+                "secret": "A stack of postcards just like the Ghost's, and a fountain pen with green ink."
+              }
+            },
+            {
+              "id": "safe",
+              "button": "🔐 Safe",
+              "text": "A four-digit combination lock."
+            }
+          ],
+          "done": "The picture is coming together. So who is the Ghost?",
+          "button": "Name the Ghost",
+          "hint": "Open the desk drawer."
+        },
+        {
+          "type": "choice",
+          "question": "👻 Who is the Ghost of Atlas?",
+          "options": [
+            {
+              "id": "irina",
+              "label": "Irina",
+              "wrong": "The postcards and the green ink aren't in her desk.",
+              "trap": "Role stereotype"
+            },
+            {
+              "id": "mark",
+              "label": "Mark",
+              "wrong": "Where are the postcards and the green pen kept?"
+            },
+            {
+              "id": "timur",
+              "label": "Timur",
+              "wrong": "Where are the postcards and the green pen kept?"
+            },
+            {
+              "id": "pavel",
+              "label": "Pavel Vetrov"
+            }
+          ],
+          "correct": "pavel",
+          "right": "Looks like it! Now open the safe.",
+          "hint": "Whose office is this, and what's in the desk drawer?"
+        },
+        {
+          "type": "lock",
+          "prompt": "🔐 <b>The Ghost's safe</b>\n\nRecall the postcards: how many years Irina has been at Atlas, the last digit of the founding year, what time Olga's plane landed, how many emails were fake.\n\nEnter the four-digit code.",
+          "passwords": [
+            "6461"
+          ],
+          "wrong": "⛔ Wrong code. Check /dossier — the Ghost's postcards are collected there.",
+          "success": "🔓 Click! The safe is open.",
+          "hint": "6 years, 2014, 6:30, one email — in that order."
+        },
+        {
+          "type": "message",
+          "text": "Inside the safe there's an “Atlas Detective” badge and a letter:\n\n<i>“The Ghost is me. Every newcomer at Atlas goes through a week of investigations. In five days you've got to know the people, the office, the rules — and even our mistakes. Welcome aboard, for real!\n— Pavel Vetrov, Director.\nP.S. The pizza is already on the 6th floor 🍕”</i>",
+          "meet": [
+            "pavel"
+          ]
+        },
+        {
+          "type": "debrief",
+          "caught": "You thought it was Irina. That's a role stereotype: “who takes care of newcomers? HR, of course”. We judge by job title instead of evidence.",
+          "avoided": "You didn't follow the stereotype that “HR takes care of newcomers” and checked the evidence: the postcards and the green ink.",
+          "explain": "At Atlas, everyone takes care of newcomers — starting with the director.",
+          "rule": "Friday pizza at 18:00 on the 6th floor is a tradition for everyone.",
+          "button": "Final test"
+        },
+        {
+          "type": "exam",
+          "intro": "📝 <b>Final test</b>: 5 questions. Answers count immediately, no retries.",
+          "questions": [
+            {
+              "question": "Your laptop isn't working. Who do you go to?",
+              "options": [
+                {
+                  "id": "irina",
+                  "label": "Irina"
+                },
+                {
+                  "id": "mark",
+                  "label": "Mark"
+                },
+                {
+                  "id": "olga",
+                  "label": "Olga"
+                }
+              ],
+              "correct": "mark"
+            },
+            {
+              "question": "You need to borrow equipment. How?",
+              "options": [
+                {
+                  "id": "take",
+                  "label": "Just take it"
+                },
+                {
+                  "id": "request",
+                  "label": "Via a request in AtlasNet"
+                },
+                {
+                  "id": "chat",
+                  "label": "Ask in the chat"
+                }
+              ],
+              "correct": "request"
+            },
+            {
+              "question": "Which address is real?",
+              "options": [
+                {
+                  "id": "fake1",
+                  "label": "@atIas.example"
+                },
+                {
+                  "id": "real",
+                  "label": "@atlas.example"
+                },
+                {
+                  "id": "fake2",
+                  "label": "@atlas-mail.example"
+                }
+              ],
+              "correct": "real"
+            },
+            {
+              "question": "Who changes task deadlines?",
+              "options": [
+                {
+                  "id": "anyone",
+                  "label": "Any team member"
+                },
+                {
+                  "id": "pm",
+                  "label": "The project lead"
+                },
+                {
+                  "id": "ceo",
+                  "label": "The director"
+                }
+              ],
+              "correct": "pm"
+            },
+            {
+              "question": "An email asks for your password. What do you do?",
+              "options": [
+                {
+                  "id": "reply",
+                  "label": "Reply"
+                },
+                {
+                  "id": "click",
+                  "label": "Follow the link"
+                },
+                {
+                  "id": "forward",
+                  "label": "Forward it to Mark"
+                }
+              ],
+              "correct": "forward"
+            }
+          ]
+        }
+      ],
+      "facts": [
+        "Atlas was founded by Pavel Vetrov in 2014: the first watches were assembled by three people in a kitchen",
+        "Director's office — 6th floor",
+        "The Ghost of Atlas — Director Pavel Vetrov"
+      ]
+    }
+  ]
+}

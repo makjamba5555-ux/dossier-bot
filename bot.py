@@ -1,323 +1,249 @@
 """Telegram-бот «Досье»: онбординг новичка в формате детективной игры.
 
-Весь сюжет лежит в cases/<case>.<lang>.json — код только читает эти файлы.
+Сюжет лежит в cases/<GAME_ID>.<lang>.json, правила игры — в game.py.
 """
 
 import asyncio
 import hashlib
-import html
-import json
 import logging
 import os
-import re
-from dataclasses import dataclass, field
+from collections import defaultdict
 from pathlib import Path
+from typing import Any, Awaitable, Callable
 
-from aiogram import Bot, Dispatcher, F, Router
+from aiogram import BaseMiddleware, Bot, Dispatcher, F, Router
 from aiogram.client.default import DefaultBotProperties
 from aiogram.enums import ParseMode
 from aiogram.filters import Command, CommandStart
-from aiogram.types import (
-    CallbackQuery,
-    InlineKeyboardButton,
-    InlineKeyboardMarkup,
-    Message,
-)
+from aiogram.types import CallbackQuery, Message, TelegramObject
 from aiogram.webhook.aiohttp_server import SimpleRequestHandler, setup_application
 from aiohttp import web
+
+from game import LANGUAGES, Engine, Player, kb, load_game
+from storage import make_store
 
 logging.basicConfig(level=logging.INFO)
 log = logging.getLogger("dossier-bot")
 
-CASE_ID = os.getenv("CASE_ID", "delo_1")
+GAME_ID = os.getenv("GAME_ID", "atlas_week")
 CASES_DIR = Path(__file__).parent / "cases"
 WEBHOOK_PATH = "/webhook"
-
-LANGUAGES = {"ru": "Русский", "en": "English"}
 LANGUAGE_PROMPT = "Выбери язык / Choose your language:"
+START_FIRST = "Набери /start / Type /start"
+NAME_MAX = 40
 
-# Порядок находок на столе: «под кружкой» открывается кнопкой из находки «кружка».
-DESK_FINDINGS = ("mug", "under_mug", "notebook", "box")
-
-
-def load_cases() -> dict[str, dict]:
-    cases = {}
-    for lang in LANGUAGES:
-        path = CASES_DIR / f"{CASE_ID}.{lang}.json"
-        with path.open(encoding="utf-8") as f:
-            cases[lang] = json.load(f)
-    return cases
-
-
-CASES = load_cases()
-
-
-@dataclass
-class Player:
-    lang: str = "ru"
-    name: str = ""
-    step: str = "lang"  # lang → name → intro → desk → team → portal → accuse → done
-    found: list[str] = field(default_factory=list)
-    portal_open: bool = False
-    desk_msg_id: int | None = None
-
-
-# Прогресс хранится в памяти: после перезапуска сервиса игра начинается заново.
-players: dict[int, Player] = {}
-
+engine = Engine(load_game(CASES_DIR, GAME_ID))
+store = make_store(os.getenv("DATABASE_URL"))
 router = Router()
 
 
-# ---------- helpers ----------
+# ---------- загрузка и сохранение игрока вокруг каждого обработчика ----------
 
-def case(p: Player) -> dict:
-    return CASES[p.lang]
-
-
-def fmt(text: str, p: Player) -> str:
-    return text.replace("{name}", html.escape(p.name))
+class Session:
+    def __init__(self, player: Player | None):
+        self.p = player
 
 
-def normalize_password(text: str) -> str:
-    return re.sub(r"[\s\-‐‑‒–—_]+", "", text).upper().replace("Ё", "Е")
+class PlayerMiddleware(BaseMiddleware):
+    """Достаёт состояние игрока до обработчика и сохраняет после.
+
+    Замок на пользователя не даёт двум быстрым нажатиям испортить состояние.
+    """
+
+    def __init__(self) -> None:
+        self.locks: defaultdict[int, asyncio.Lock] = defaultdict(asyncio.Lock)
+
+    async def __call__(
+        self,
+        handler: Callable[[TelegramObject, dict[str, Any]], Awaitable[Any]],
+        event: TelegramObject,
+        data: dict[str, Any],
+    ) -> Any:
+        user = getattr(event, "from_user", None)
+        if user is None:
+            return await handler(event, data)
+        async with self.locks[user.id]:
+            raw = await store.load(user.id)
+            session = Session(Player.from_dict(raw) if raw else None)
+            data["session"] = session
+            try:
+                return await handler(event, data)
+            finally:
+                if session.p is not None:
+                    await store.save(user.id, session.p.to_dict())
 
 
-def kb(*rows: list[tuple[str, str]]) -> InlineKeyboardMarkup:
-    return InlineKeyboardMarkup(
-        inline_keyboard=[
-            [InlineKeyboardButton(text=t, callback_data=d) for t, d in row] for row in rows
-        ]
-    )
+mw = PlayerMiddleware()
+router.message.middleware(mw)
+router.callback_query.middleware(mw)
 
 
-def lang_kb() -> InlineKeyboardMarkup:
-    return kb([(title, f"lang:{code}") for code, title in LANGUAGES.items()])
+def has_progress(p: Player | None) -> bool:
+    return bool(p and p.name and (p.completed or p.phase in ("play", "menu", "done")))
 
 
-def desk_kb(p: Player) -> InlineKeyboardMarkup:
-    desk = case(p)["desk"]
-    row = []
-    for item in desk["items"]:
-        label = item["button"]
-        if item["id"] in p.found:
-            label = f'{desk["found_mark"]} {label}'
-        row.append((label, f'desk:{item["id"]}'))
-    return kb(row)
+async def ask_language(bot: Bot, chat: int) -> None:
+    await bot.send_message(chat, LANGUAGE_PROMPT, reply_markup=kb([[(t, f"lang:{c}") for c, t in LANGUAGES.items()]]))
 
 
-def suspects_kb(p: Player, prefix: str) -> InlineKeyboardMarkup:
-    return kb([(s["button"], f'{prefix}:{s["id"]}') for s in case(p)["suspects"]])
+async def resume(bot: Bot, chat: int, p: Player) -> None:
+    if p.phase == "lang":
+        await ask_language(bot, chat)
+    elif p.phase == "name":
+        await bot.send_message(chat, engine.ui(p, "ask_name"))
+    elif p.phase == "play":
+        await engine.start_step(bot, chat, p, p.step)
+    else:
+        await engine.show_menu(bot, chat, p)
 
 
-async def ask_language(message: Message) -> None:
-    await message.answer(LANGUAGE_PROMPT, reply_markup=lang_kb())
-
-
-async def send_portal_prompt(message: Message, p: Player) -> None:
-    p.step = "portal"
-    await message.answer(case(p)["portal"]["prompt"])
-
-
-async def send_accuse(message: Message, p: Player, text: str | None = None) -> None:
-    accuse = case(p)["accuse"]
-    await message.answer(text or accuse["question"], reply_markup=suspects_kb(p, "accuse"))
-
-
-# ---------- commands ----------
+# ---------- команды ----------
 
 @router.message(CommandStart())
-async def cmd_start(message: Message) -> None:
-    players[message.from_user.id] = Player()
-    await ask_language(message)
+async def cmd_start(message: Message, session: Session) -> None:
+    p = session.p
+    if has_progress(p):
+        await message.answer(
+            engine.ui(p, "start_existing"),
+            reply_markup=kb([[(engine.ui(p, "continue_button"), "cont")], [(engine.ui(p, "reset_button"), "reset")]]),
+        )
+        return
+    session.p = Player()
+    await ask_language(message.bot, message.chat.id)
+
+
+@router.message(Command("chapters"))
+async def cmd_chapters(message: Message, session: Session) -> None:
+    p = session.p
+    if not p:
+        await message.answer(START_FIRST)
+    elif p.phase in ("lang", "name"):
+        await resume(message.bot, message.chat.id, p)
+    else:
+        await engine.show_menu(message.bot, message.chat.id, p)
 
 
 @router.message(Command("hint"))
-async def cmd_hint(message: Message) -> None:
-    p = players.get(message.from_user.id)
-    if not p or p.step == "lang":
-        await message.answer("Набери /start / Type /start")
+async def cmd_hint(message: Message, session: Session) -> None:
+    p = session.p
+    if not p or p.phase in ("lang", "name"):
+        await message.answer(START_FIRST)
         return
-    await message.answer("💡 " + case(p)["hints"].get(p.step, ""))
+    await message.answer(engine.hint(p))
 
 
 @router.message(Command("dossier"))
-async def cmd_dossier(message: Message) -> None:
-    p = players.get(message.from_user.id)
-    if not p or p.step == "lang":
-        await message.answer("Набери /start / Type /start")
+async def cmd_dossier(message: Message, session: Session) -> None:
+    p = session.p
+    if not p or p.phase in ("lang", "name"):
+        await message.answer(START_FIRST)
         return
-    c = case(p)
-    if p.step == "done":
-        await message.answer(fmt(c["final"]["dossier"], p))
-        return
-    dp = c["dossier_progress"]
-    lines = [dp["title"], ""]
-    if p.name:
-        lines.append(fmt(dp["name_line"], p))
-    clues = [c["desk"]["findings"][f]["dossier"] for f in DESK_FINDINGS if f in p.found]
-    if p.portal_open:
-        clues.append(c["portal"]["dossier"])
-    if clues:
-        lines.extend(f"• {clue}" for clue in clues)
-    else:
-        lines.append(dp["empty"])
-    await message.answer("\n".join(lines))
+    await message.answer(engine.dossier_text(p, final=p.phase == "done"))
 
 
-# ---------- callbacks ----------
+@router.message(Command("team"))
+async def cmd_team(message: Message, session: Session) -> None:
+    p = session.p
+    if not p or p.phase in ("lang", "name"):
+        await message.answer(START_FIRST)
+        return
+    await message.answer(engine.team_text(p))
+
+
+# ---------- кнопки ----------
 
 @router.callback_query(F.data.startswith("lang:"))
-async def on_lang(cb: CallbackQuery) -> None:
+async def on_lang(cb: CallbackQuery, session: Session) -> None:
     lang = cb.data.split(":", 1)[1]
-    if lang not in LANGUAGES:
-        await cb.answer()
-        return
-    p = players.setdefault(cb.from_user.id, Player())
-    if p.step != "lang":
-        await cb.answer()
-        return
-    p.lang, p.step = lang, "name"
-    await cb.message.edit_reply_markup(reply_markup=None)
-    await cb.message.answer(case(p)["welcome"]["ask_name"])
+    p = session.p
+    if lang in LANGUAGES and (p is None or p.phase == "lang"):
+        session.p = p = engine.new_player(lang)
+        p.phase = "name"
+        await engine.drop_kb(cb.message)
+        await cb.message.answer(engine.ui(p, "ask_name"))
     await cb.answer()
 
 
-@router.callback_query(F.data == "restart")
-async def on_restart(cb: CallbackQuery) -> None:
-    players[cb.from_user.id] = Player()
-    await cb.message.edit_reply_markup(reply_markup=None)
-    await ask_language(cb.message)
+@router.callback_query(F.data.in_({"restart", "reset"}))
+async def on_restart(cb: CallbackQuery, session: Session) -> None:
+    session.p = Player()
+    await engine.drop_kb(cb.message)
+    await ask_language(cb.bot, cb.message.chat.id)
+    await cb.answer()
+
+
+@router.callback_query(F.data == "cont")
+async def on_continue(cb: CallbackQuery, session: Session) -> None:
+    await engine.drop_kb(cb.message)
+    if session.p:
+        await resume(cb.bot, cb.message.chat.id, session.p)
+    await cb.answer()
+
+
+@router.callback_query(F.data == "menu")
+async def on_menu(cb: CallbackQuery, session: Session) -> None:
+    p = session.p
+    if p and p.phase not in ("lang", "name"):
+        await engine.show_menu(cb.bot, cb.message.chat.id, p)
+    await cb.answer()
+
+
+@router.callback_query(F.data.startswith("ch:"))
+async def on_chapter(cb: CallbackQuery, session: Session) -> None:
+    p = session.p
+    arg = cb.data.split(":", 1)[1]
+    if not p or p.phase in ("lang", "name") or not arg.isdigit():
+        await cb.answer()
+        return
+    error = await engine.open_chapter(cb.bot, cb.message.chat.id, p, int(arg))
+    if error is None:
+        await engine.drop_kb(cb.message)
+    await cb.answer(error or "", show_alert=bool(error))
+
+
+@router.callback_query(F.data.startswith("s:"))
+async def on_step(cb: CallbackQuery, session: Session) -> None:
+    p = session.p
+    parts = cb.data.split(":", 4)
+    if p and len(parts) == 5 and parts[1].isdigit() and parts[2].isdigit():
+        _, ci, si, kind, arg = parts
+        await engine.on_step_callback(cb.bot, cb.message, p, int(ci), int(si), kind, arg)
     await cb.answer()
 
 
 @router.callback_query()
-async def on_game_callback(cb: CallbackQuery) -> None:
-    p = players.get(cb.from_user.id)
-    if not p or p.step == "lang":
-        await cb.answer()
-        await cb.message.answer("Набери /start / Type /start")
-        return
-
-    action, _, arg = (cb.data or "").partition(":")
-    c = case(p)
-
-    if action == "intro" and p.step == "intro":
-        p.step = "desk"
-        await cb.message.edit_reply_markup(reply_markup=None)
-        desk_msg = await cb.message.answer(c["desk"]["text"], reply_markup=desk_kb(p))
-        p.desk_msg_id = desk_msg.message_id
-
-    elif action == "desk" and p.step == "desk" and arg in c["desk"]["findings"]:
-        await open_finding(cb, p, arg)
-
-    elif action == "team" and p.step == "desk" and len(p.found) == len(DESK_FINDINGS):
-        p.step = "team"
-        await cb.message.edit_reply_markup(reply_markup=None)
-        team = c["team"]
-        await cb.message.answer(team["intro"])
-        for card in team["cards"]:
-            await cb.message.answer(card["text"])
-        await cb.message.answer(team["quiz"]["question"], reply_markup=suspects_kb(p, "quiz"))
-
-    elif action == "quiz" and p.step == "team":
-        quiz = c["team"]["quiz"]
-        await cb.message.edit_reply_markup(reply_markup=None)
-        if arg == quiz["correct"]:
-            await cb.message.answer(quiz["right"])
-            await send_portal_prompt(cb.message, p)
-        else:
-            await cb.message.answer(quiz["wrong"])
-            await cb.message.answer(quiz["question"], reply_markup=suspects_kb(p, "quiz"))
-
-    elif action == "accuse" and p.step == "portal" and p.portal_open:
-        p.step = "accuse"
-        await cb.message.edit_reply_markup(reply_markup=None)
-        await send_accuse(cb.message, p)
-
-    elif action == "accuse" and p.step == "accuse":
-        accuse = c["accuse"]
-        await cb.message.edit_reply_markup(reply_markup=None)
-        if arg == accuse["correct"]:
-            p.step = "done"
-            await cb.message.answer(fmt(c["final"]["text"], p))
-            await cb.message.answer(
-                fmt(c["final"]["dossier"], p),
-                reply_markup=kb([(c["final"]["restart_button"], "restart")]),
-            )
-        else:
-            await send_accuse(cb.message, p, accuse["wrong"].get(arg, accuse["question"]))
-
+async def on_unknown(cb: CallbackQuery) -> None:
     await cb.answer()
 
 
-async def open_finding(cb: CallbackQuery, p: Player, item: str) -> None:
-    c = case(p)
-    desk = c["desk"]
-    finding = desk["findings"][item]
-    if item == "under_mug" and "mug" not in p.found:
-        return
-    is_new = item not in p.found
-    if is_new:
-        p.found.append(item)
-
-    markup = None
-    if item == "mug" and "under_mug" not in p.found:
-        markup = kb([(finding["button"], "desk:under_mug")])
-    elif item == "under_mug":
-        # Кнопка «Поднять кружку» больше не нужна.
-        await cb.message.edit_reply_markup(reply_markup=None)
-
-    await cb.message.answer(finding["text"], reply_markup=markup)
-
-    if is_new and p.desk_msg_id:
-        try:
-            await cb.bot.edit_message_reply_markup(
-                chat_id=cb.message.chat.id, message_id=p.desk_msg_id, reply_markup=desk_kb(p)
-            )
-        except Exception:  # сообщение могло устареть — не критично
-            pass
-
-    if is_new and len(p.found) == len(DESK_FINDINGS):
-        await cb.message.answer(desk["all_found"], reply_markup=kb([(desk["next_button"], "team")]))
-
-
-# ---------- text messages ----------
+# ---------- текст ----------
 
 @router.message(F.text)
-async def on_text(message: Message) -> None:
-    p = players.get(message.from_user.id)
+async def on_text(message: Message, session: Session) -> None:
+    p = session.p
+    chat = message.chat.id
     if not p:
-        await message.answer("Набери /start / Type /start")
+        await message.answer(START_FIRST)
         return
-    if p.step == "lang":
-        await ask_language(message)
+    if p.phase == "lang":
+        await ask_language(message.bot, chat)
         return
 
-    c = case(p)
     text = message.text.strip()
-
-    if p.step == "name":
-        if not text or len(text) > 40:
-            await message.answer(c["welcome"]["name_too_long"])
+    if p.phase == "name":
+        if not text or text.startswith("/") or len(text) > NAME_MAX:
+            await message.answer(engine.ui(p, "name_invalid"))
             return
         p.name = text
-        p.step = "intro"
-        await message.answer(fmt(c["intro"]["text"], p), reply_markup=kb([(c["intro"]["button"], "intro")]))
+        await message.answer(engine.ui(p, "game_intro"))
+        await engine.start_chapter(message.bot, chat, p, 0)
+        return
 
-    elif p.step == "portal" and not p.portal_open:
-        portal = c["portal"]
-        accepted = {normalize_password(pw) for pw in portal["passwords"]}
-        if normalize_password(text) in accepted:
-            p.portal_open = True
-            await message.answer(fmt(portal["page"], p), reply_markup=kb([(portal["button"], "accuse")]))
-        else:
-            await message.answer(portal["wrong"])
-
-    else:
-        await message.answer(c["misc"]["use_buttons"])
+    if not await engine.on_text(message.bot, chat, p, text):
+        await message.answer(engine.ui(p, "use_buttons"))
 
 
-# ---------- startup ----------
+# ---------- запуск ----------
 
 def build() -> tuple[Bot, Dispatcher]:
     token = (os.getenv("BOT_TOKEN") or "").strip()
@@ -326,6 +252,15 @@ def build() -> tuple[Bot, Dispatcher]:
     bot = Bot(token=token, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
     dp = Dispatcher()
     dp.include_router(router)
+
+    async def on_startup() -> None:
+        await store.start()
+
+    async def on_shutdown() -> None:
+        await store.close()
+
+    dp.startup.register(on_startup)
+    dp.shutdown.register(on_shutdown)
     return bot, dp
 
 
@@ -335,11 +270,11 @@ def run_webhook(bot: Bot, dp: Dispatcher, base_url: str) -> None:
     secret = hashlib.sha256(bot.token.encode()).hexdigest()
     webhook_url = base_url.rstrip("/") + WEBHOOK_PATH
 
-    async def on_startup(bot: Bot) -> None:
+    async def set_webhook(bot: Bot) -> None:
         await bot.set_webhook(webhook_url, secret_token=secret, drop_pending_updates=True)
         log.info("Webhook установлен: %s", webhook_url)
 
-    dp.startup.register(on_startup)
+    dp.startup.register(set_webhook)
 
     async def health(_: web.Request) -> web.Response:
         return web.Response(text="ok")
