@@ -1,0 +1,110 @@
+{
+  "case_title": "Case #1 “The Secret Sender”",
+
+  "welcome": {
+    "ask_name": "Welcome to Atlas! What's your name?",
+    "name_too_long": "A bit shorter, please — just the name I should call you."
+  },
+
+  "intro": {
+    "text": "{name}, it's Monday, 9:00 a.m., your first day at work. On the desk by the window there's a gift box: a company mug, a notebook and an unsigned note:\n\n<i>“Welcome! Find me before lunch and you'll learn the office's biggest secret.”</i>\n\nWhich of your colleagues left the gift? Start by examining the desk.",
+    "button": "Examine the desk"
+  },
+
+  "desk": {
+    "text": "🪟 The desk by the window\n\nThere are three things on the desk. What do you examine?",
+    "items": [
+      {"id": "mug", "button": "☕ Mug"},
+      {"id": "notebook", "button": "📓 Notebook"},
+      {"id": "box", "button": "📦 Box"}
+    ],
+    "found_mark": "✅",
+    "findings": {
+      "mug": {
+        "text": "Written in marker on the bottom of the mug: <b>ORION-3</b>. Looks like the name of a meeting room.",
+        "button": "Lift the mug",
+        "dossier": "Bottom of the mug: “ORION-3” — looks like a meeting room"
+      },
+      "under_mug": {
+        "text": "Under the mug there's a folded slip of paper:\n\n<i>“Hint: I've worked here longer than anyone else you'll meet today.”</i>",
+        "dossier": "Note under the mug: the sender has worked here the longest"
+      },
+      "notebook": {
+        "text": "On the first page there's a list, “Who to ask”:\n• laptop and access — Mark\n• vacation and paperwork — Irina\n• clients and meetings — Olga",
+        "dossier": "Notebook: laptop — Mark, vacation and paperwork — Irina, clients — Olga"
+      },
+      "box": {
+        "text": "At the bottom of the box there's a laptop charger with a sticker that says “M.”",
+        "dossier": "In the box: a charger with an “M.” sticker"
+      }
+    },
+    "all_found": "Looks like there's nothing else on the desk. Time to find out who works here.",
+    "next_button": "Meet your colleagues"
+  },
+
+  "team": {
+    "intro": "👥 The suspects. Meet the team:",
+    "cards": [
+      {"id": "irina", "text": "👩‍💼 <b>Irina Sokolova</b>, HR\nWith the company for 6 years. Arrives by 8:00 and puts the kettle on first thing."},
+      {"id": "mark", "text": "👨‍💻 <b>Mark Lebedev</b>, developer\nWith the company for 2 years. Works from home on Monday mornings."},
+      {"id": "olga", "text": "👩‍💼 <b>Olga Kravets</b>, sales\nWith the company for 4 years. Spends Monday mornings in client meetings."}
+    ],
+    "quiz": {
+      "question": "Quick check: your work laptop won't turn on. Who do you go to?",
+      "correct": "mark",
+      "wrong": "Take a look at the notebook 😉",
+      "right": "Right, Mark it is! Now let's check the work portal."
+    }
+  },
+
+  "suspects": [
+    {"id": "irina", "button": "Irina"},
+    {"id": "mark", "button": "Mark"},
+    {"id": "olga", "button": "Olga"}
+  ],
+
+  "portal": {
+    "prompt": "🔒 <b>AtlasNet</b> — the Atlas work portal\n\nThe portal asks for a password. There's a hint somewhere on your desk.\n\nType the password as a message.",
+    "passwords": ["ORION3", "ОРИОН3"],
+    "wrong": "⛔ Access denied. Check the things on your desk again.",
+    "page": "🔓 <b>AtlasNet</b> → “Newcomers” section → Page history\n\n• Today 8:15, <code>i.sokolova</code>: added “{name} — desk by the window, welcome box ready”\n• Last login <code>m.lebedev</code>: yesterday, 19:02\n• Meeting room “Orion-3” today 8:10–8:40, booked by: <code>i.sokolova</code>, purpose: “preparing a gift”",
+    "dossier": "AtlasNet portal: at 8:15 i.sokolova edited the newcomers page and booked “Orion-3”",
+    "button": "Name the secret sender"
+  },
+
+  "accuse": {
+    "question": "🕵️ Who left the gift?",
+    "correct": "irina",
+    "wrong": {
+      "mark": "The charger with the “M.” sticker is a false lead. Mark is working from home today, and his last portal login was yesterday evening. Try again.",
+      "olga": "Olga has been with clients since morning, and she's been with the company 4 years — not the longest. Try again."
+    }
+  },
+
+  "final": {
+    "text": "🎉 Case closed, {name}! It was Irina: she has been with the company the longest (6 years), at 8:15 she updated the newcomers page and booked the “Orion-3” meeting room to prepare the gift.\n\nThe office's biggest secret: the coffee machine on the 3rd floor makes the best cappuccino if you press two buttons at the same time ☕",
+    "dossier": "📁 <b>NEWCOMER'S DOSSIER</b>\n\n• Name: {name}\n• Company: Atlas\n• Your desk: by the window\n• Laptop and access — Mark Lebedev\n• Vacation and paperwork — Irina Sokolova\n• Clients and meetings — Olga Kravets\n• Meeting room on the 3rd floor: “Orion-3”\n• Rank: Rookie Detective 🕵️",
+    "restart_button": "Play again"
+  },
+
+  "dossier_progress": {
+    "title": "📁 <b>DOSSIER</b> (investigation in progress)",
+    "name_line": "Detective: {name}",
+    "empty": "Nothing yet. Examine the desk to collect your first clues."
+  },
+
+  "hints": {
+    "name": "Just type your name.",
+    "intro": "Tap “Examine the desk”.",
+    "desk": "Examine every item, and don't forget to lift the mug.",
+    "team": "The answer is in the notebook.",
+    "portal": "The password is written on the bottom of the mug — just without the hyphen.",
+    "accuse": "Who has been with the company the longest? And who was in the office at 8:15?",
+    "done": "The case is already solved! See /dossier or start over: /start"
+  },
+
+  "misc": {
+    "use_buttons": "Use the buttons under the messages. Stuck? Type /hint",
+    "no_game": "The game hasn't started yet. Type /start"
+  }
+}
