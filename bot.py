@@ -320,7 +320,7 @@ async def on_text(message: Message) -> None:
 # ---------- startup ----------
 
 def build() -> tuple[Bot, Dispatcher]:
-    token = os.getenv("BOT_TOKEN")
+    token = (os.getenv("BOT_TOKEN") or "").strip()
     if not token:
         raise SystemExit("Не задана переменная окружения BOT_TOKEN")
     bot = Bot(token=token, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
