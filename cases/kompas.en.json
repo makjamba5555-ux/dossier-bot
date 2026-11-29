@@ -1,0 +1,349 @@
+{
+  "order": 3,
+  "title": "First Shifts at Compass",
+  "menu_button": "🛍 Compass store — first shifts",
+  "format": "shifts",
+  "release": "instant",
+  "currency": "€",
+  "roles": {
+    "storekeeper": {"title": "Storekeeper or warehouse", "person": "rustam"},
+    "senior": {"title": "Senior sales assistant", "person": "oleg"},
+    "director": {"title": "Store director", "person": "marina"}
+  },
+  "ranks": [
+    {"min": 0, "title": "Shop Floor Rookie"},
+    {"min": 7, "title": "Reliable Seller"},
+    {"min": 11, "title": "Compass Star"}
+  ],
+  "special_badges": {
+    "pricetag": {"icon": "🏷", "title": "Price tag master"},
+    "shopper": {"icon": "🕵", "title": "Spotted the mystery shopper"}
+  },
+  "ui": {
+    "ask_name": "Welcome to the Compass store! What's your name?",
+    "game_intro": "{name}, ahead of you are “First Shifts at Compass”: three short shifts of 5–7 minutes — just right for a break.\n\nEvery shift you'll meet a real colleague. You earn badges for finds and smart thinking — no penalties. Hints (/hint) are free.\n\n/chapters — shifts, /dossier — your dossier, /team — colleagues, /demo — another game. Let's go!",
+    "hint_note": "<i>Asking is normal — that's how we do things at Compass.</i>",
+    "debrief": "🧠 <b>Debrief</b>\n\n{verdict}\n\n{explain}\n\n📌 <b>Compass rule:</b> {rule}",
+    "traps_title": "🧠 <b>Traps of the shifts</b>",
+    "chapter_done": "Shift closed!",
+    "menu_button": "📚 All shifts",
+    "locked": "This shift is still locked 🔒 Finish the previous one first.",
+    "replay_note": "🔁 Replaying a shift: badges and dossier stay the same.",
+    "dossier_name": "Team member: {name}",
+    "dossier_empty": "Nothing yet: the dossier grows at the end of every shift.",
+    "hint_none": "Hints work inside a shift. Open /chapters",
+    "certificate": "🏅 <b>{name}</b> has completed the first shifts at Compass.\nRank: {rank}. Badges: {badges}",
+    "hr_done": "{name} has completed the first shifts ✅",
+    "team_title": "👥 <b>The Compass team</b>"
+  },
+  "people": {
+    "marina": {"emoji": "👩‍💼", "name": "Marina", "name_dat": "Marina", "role": "store director", "about": "Responsible for the whole store and its standards.", "traits": ["calm", "demanding", "knows every product"]},
+    "oleg": {"emoji": "🧔", "name": "Oleg", "name_dat": "Oleg", "role": "senior sales assistant", "about": "Handles disputes with customers and looks after the price tags.", "traits": ["experienced", "jokes around", "sometimes rushes"]},
+    "yulia": {"emoji": "👩", "name": "Yulia", "name_dat": "Yulia", "role": "cashier", "about": "Works the till and processes returns.", "traits": ["meticulous", "double-checks everything"]},
+    "rustam": {"emoji": "📦", "name": "Rustam", "name_dat": "Rustam", "role": "storekeeper", "about": "Picks orders and runs the warehouse.", "traits": ["a man of few words", "loves order"]},
+    "tanya": {"emoji": "🙋‍♀️", "name": "Tanya", "name_dat": "Tanya", "role": "sales assistant", "about": "Has been here a month; puts stock out on the shop floor.", "traits": ["sociable", "a little absent-minded"]}
+  },
+  "chapters": [
+    {
+      "id": "s1",
+      "title": "Shift 1. “The Missing Click-and-Collect Order”",
+      "day": "Shift 1",
+      "focus": "connection",
+      "steps": [
+        {
+          "type": "message",
+          "text": "10:30, your first shift, {name}. A customer in a yellow raincoat shows you a text message: <i>“Order #58 is ready for collection.”</i>\n\nIt's not on the click-and-collect shelf. Where is the Quartz kettle?",
+          "button": "Look around the store"
+        },
+        {
+          "type": "explore",
+          "text": "🏬 <b>The store</b>\n\nWhat do you examine?",
+          "items": [
+            {"id": "sms", "button": "📱 Customer's text", "text": "“Order #58: Quartz kettle. Ready for collection from 9:00.”"},
+            {
+              "id": "shelf",
+              "button": "🗄 Click-and-collect shelf",
+              "text": "Three orders with yellow stickers, but no #58.",
+              "reveal": {
+                "id": "behind",
+                "button": "Look behind the shelf",
+                "text": "On the floor behind the shelf:",
+                "secret": "a yellow sticker that came off: “#58 — click-and-collect, do not put out”"
+              }
+            },
+            {"id": "rack", "button": "🫖 Kettle rack", "text": "Among the kettles there's one Quartz — with a price tag, but without the factory film on the box, just like reserved orders."},
+            {"id": "cart", "button": "🛒 Tanya's trolley", "text": "An empty price tag box. Tanya was putting out a new delivery this morning."}
+          ],
+          "done": "Clues collected. Oleg's voice comes from the back room…",
+          "button": "Listen",
+          "hint": "Look behind the click-and-collect shelf."
+        },
+        {
+          "type": "message",
+          "text": "🧔 <b>Oleg</b>: “The warehouse has lost something again. Rustam, where's the box?!”",
+          "meet": ["oleg", "tanya"],
+          "button": "Go to the warehouse"
+        },
+        {
+          "type": "field",
+          "text": "🤝 <b>Field task</b>\nMeet the storekeeper ({keeper:storekeeper}) and find out how goods get from the warehouse to the click-and-collect shelf.",
+          "keepers": [{"role": "storekeeper", "demo": "I'm Rustam, warehouse. I picked the order at 8:50 and put a yellow sticker on it. Next stop — the click-and-collect shelf. Code: STOCK."}],
+          "codes": ["STOCK", "СКЛАД"],
+          "done": "Now you know how goods travel. Let's check the order in CompassPro.",
+          "button": "Open CompassPro"
+        },
+        {
+          "type": "lock",
+          "prompt": "🔒 <b>CompassPro → Orders</b>\n\nEnter the order number.",
+          "passwords": ["58"],
+          "wrong": "⛔ No such order.",
+          "success": "🔓 Order #58 · picked 8:50 · Rustam · handed to the click-and-collect shelf at <b>8:55</b>",
+          "hint": "The order number is in the customer's text."
+        },
+        {
+          "type": "choice",
+          "main": true,
+          "question": "🕵️ Where is the order and what happened?",
+          "options": [
+            {"id": "rustam", "label": "Rustam lost it in the warehouse", "trap": "Role stereotype", "wrong": "Rustam picked the order at 8:50 and handed it to the shelf at 8:55. It went missing on the shop floor."},
+            {"id": "wrong_store", "label": "The customer came to the wrong store", "wrong": "The text is about our order #58."},
+            {"id": "sticker", "label": "The sticker came off, and Tanya put the kettle out with the new delivery"}
+          ],
+          "correct": "sticker",
+          "hint": "Who was putting out the delivery this morning?"
+        },
+        {
+          "type": "message",
+          "auto": true,
+          "text": "The kettle turns up on the rack. Tanya is embarrassed: <i>“There was no sticker, I thought it was part of the delivery.”</i> The customer gets the order."
+        },
+        {
+          "type": "debrief",
+          "caught": "You believed the warehouse was to blame. That's a role stereotype: “something's missing — must be the warehouse”.",
+          "avoided": "You didn't blame the warehouse out of habit and checked where the item was last seen.",
+          "explain": "If something goes missing, trace its path step by step.",
+          "rule": "Click-and-collect orders sit on the shelf with a yellow sticker. No sticker? Check CompassPro before putting it out."
+        }
+      ],
+      "facts": [
+        "Rustam runs the warehouse",
+        "The path of goods: warehouse → click-and-collect shelf → customer",
+        "Yellow sticker = click-and-collect"
+      ],
+      "postcard": "⭐ <b>Customer review</b>\nCustomer in a yellow raincoat: <i>“They found the order quickly, even though they lost it first. 4 out of 5”</i>"
+    },
+    {
+      "id": "s2",
+      "title": "Shift 2. “The Lying Price Tag”",
+      "day": "Shift 2",
+      "focus": "compliance",
+      "steps": [
+        {
+          "type": "message",
+          "text": "12:15. The customer in the yellow raincoat is at the till: <i>“The Cloud blanket's price tag says {currency}1,990, but you charged {currency}2,490!”</i>\n\nYulia the cashier looks at the screen, confused.",
+          "meet": ["yulia"],
+          "button": "Look around the shop floor"
+        },
+        {
+          "type": "explore",
+          "text": "🏬 <b>The shop floor</b>\n\nWhat do you examine?",
+          "items": [
+            {"id": "tag", "button": "🏷 Blanket price tag", "text": "Cloud — {currency}1,990. Item number <b>40712</b>. Printed a week ago."},
+            {"id": "poster", "button": "📣 Promo poster", "text": "“Cloud blankets for {currency}1,990 — until Sunday”. Today is Monday."},
+            {
+              "id": "tasks",
+              "button": "📝 Shift task list",
+              "text": "Today's task list. There's something written on the back.",
+              "reveal": {
+                "id": "back",
+                "button": "Turn the sheet over",
+                "text": "On the back:",
+                "secret": "“Monday, 9:00 — take down the promo price tags on the blankets. — Oleg”. Not ticked off."
+              }
+            },
+            {"id": "screen", "button": "🖥 Till screen", "text": "Cloud blanket — {currency}2,490."}
+          ],
+          "done": "Time to look at the price history.",
+          "button": "Open CompassPro",
+          "hint": "Turn the task list over."
+        },
+        {
+          "type": "lock",
+          "prompt": "🔒 <b>CompassPro → Price history</b>\n\nEnter the item number.",
+          "passwords": ["40712"],
+          "wrong": "⛔ No such item number.",
+          "success": "🔓 Cloud: promo {currency}1,990 — until Sunday, 23:59. From Monday the price is {currency}2,490. Task “take down promo price tags” — Oleg, <b>not done</b>.",
+          "hint": "The item number is printed on the price tag."
+        },
+        {
+          "type": "choice",
+          "main": true,
+          "badge": "pricetag",
+          "badge_first_try": true,
+          "question": "🕵️ Why don't the prices match?",
+          "options": [
+            {"id": "yulia", "label": "Yulia rang it up wrong", "trap": "Anchoring", "wrong": "Yulia charged the correct price from the system. The till is the first thing we see, but the mistake isn't there."},
+            {"id": "buyer", "label": "The customer is trying to trick us", "wrong": "The price tag really does say {currency}1,990."},
+            {"id": "old_tag", "label": "The promo ended, but the old price tag wasn't taken down"}
+          ],
+          "correct": "old_tag",
+          "hint": "What day is it today, and until when did the promo run?"
+        },
+        {
+          "type": "field",
+          "text": "🤝 <b>Field task</b>\nCall the senior sales assistant ({keeper:senior}) — that's how any price dispute is settled at Compass.",
+          "keepers": [{"role": "senior", "demo": "My slip-up, I was in a hurry. I'm Oleg, senior sales assistant: whenever there's a price dispute, call me, don't argue yourself. Code: PRICETAG."}],
+          "codes": ["PRICETAG", "ЦЕННИК"],
+          "done": "The senior sales assistant is here — the dispute will be settled by the rules."
+        },
+        {
+          "type": "message",
+          "auto": true,
+          "text": "Oleg apologises to the customer and settles it according to store policy. The old price tags come down in 5 minutes."
+        },
+        {
+          "type": "debrief",
+          "caught": "You first suspected Yulia. That's anchoring: the first thing we see (“the till shows a different price”) becomes the anchor.",
+          "avoided": "You didn't get stuck on the till and checked the price tag, the poster and the shift tasks.",
+          "explain": "A mistake shows up in one place but starts in another.",
+          "rule": "Price tags are changed in the first hour of the shift. Price dispute — don't argue, call the senior."
+        }
+      ],
+      "facts": [
+        "Oleg is the senior sales assistant — price disputes go to him",
+        "Price tags are changed in the first hour of the shift",
+        "The item number on the tag is the key to the price history in CompassPro"
+      ],
+      "postcard": "⭐ <b>Customer review</b>\nCustomer in a yellow raincoat: <i>“They handled the dispute calmly. 4 out of 5”</i>"
+    },
+    {
+      "id": "s3",
+      "title": "Shift 3. “The Invisible Return”",
+      "day": "Shift 3",
+      "focus": "culture",
+      "steps": [
+        {
+          "type": "message",
+          "text": "17:40. CompassPro shows a return of a Ray lamp for {currency}3,490. But the lamp is neither on the shelf nor in the warehouse. Tanya is nervous: <i>“I covered the till this morning…”</i>",
+          "button": "Investigate"
+        },
+        {
+          "type": "explore",
+          "text": "🧾 <b>The till and the warehouse</b>\n\nWhat do you examine?",
+          "items": [
+            {"id": "notice", "button": "🔔 Notification", "text": "CompassPro: return #17 · Ray lamp · processed by Yulia · 11:20 · reason: “cracked shade”."},
+            {"id": "receipt", "button": "🧾 Return receipt", "text": "The customer's signature is the same as on order #58. The customer in the yellow raincoat."},
+            {
+              "id": "defects",
+              "button": "📦 “Defective” shelf",
+              "text": "The warehouse has a “Defective” shelf. There's a closed box on it.",
+              "reveal": {
+                "id": "box",
+                "button": "Open the box",
+                "text": "Inside the box:",
+                "secret": "a Ray lamp with a cracked shade and a sticker: “Return #17 — to defective stock. R.”"
+              }
+            },
+            {"id": "tanya_log", "button": "📒 Tanya's log", "text": "Covering the till 10:00–10:30."}
+          ],
+          "done": "Clues collected. Let's check the return in CompassPro.",
+          "button": "Open CompassPro",
+          "hint": "Open the box on the “Defective” shelf."
+        },
+        {
+          "type": "lock",
+          "prompt": "🔒 <b>CompassPro → Returns</b>\n\nEnter the return number.",
+          "passwords": ["17"],
+          "wrong": "⛔ No such return.",
+          "success": "🔓 Return #17 · item status: <b>not set</b> (neither “back to sale” nor “defective”).",
+          "hint": "The return number is in the notification."
+        },
+        {
+          "type": "choice",
+          "main": true,
+          "question": "🕵️ Where is the lamp and what went wrong?",
+          "options": [
+            {"id": "tanya", "label": "Tanya mixed something up", "trap": "Fundamental attribution error", "wrong": "Tanya is absent-minded, but she was on the till until 10:30, and the return happened at 11:20."},
+            {"id": "yulia", "label": "Yulia processed a fake return", "wrong": "The reason and the customer's signature are there, and the cracked lamp has turned up."},
+            {"id": "status", "label": "Rustam put the lamp in defective stock, but nobody set the item status in CompassPro"}
+          ],
+          "correct": "status",
+          "hint": "Compare the time Tanya covered the till with the time of the return."
+        },
+        {
+          "type": "field",
+          "text": "🤝 <b>Field task</b>\nTell the store director ({keeper:director}) what you found.",
+          "keepers": [{"role": "director", "demo": "Great that you figured it out instead of looking for someone to blame. I'm Marina, the director. Code: ORDER."}],
+          "codes": ["ORDER", "ПОРЯДОК"],
+          "meet": ["marina"],
+          "done": "The director knows. Now the return status just needs to be set."
+        },
+        {
+          "type": "message",
+          "auto": true,
+          "text": "Yulia sets the status to “defective” in CompassPro, and Rustam nods. Everything adds up."
+        },
+        {
+          "type": "debrief",
+          "caught": "You suspected Tanya because she's absent-minded. That's the fundamental attribution error: we explain everything by character instead of checking the times.",
+          "avoided": "You didn't blame it on Tanya's character and compared the times.",
+          "explain": "Character isn't evidence. Evidence is times, signatures and records.",
+          "rule": "Accepted a return? Set the item status in CompassPro right away: back to sale or defective.",
+          "button": "Next"
+        },
+        {
+          "type": "choice",
+          "badge": "shopper",
+          "question": "🕵 Marina: “This week the chain's mystery shopper checked us. Who was it?”",
+          "options": [
+            {"id": "raincoat", "label": "The customer in the yellow raincoat"},
+            {"id": "courier", "label": "A courier", "wrong": "No courier appeared in our stories. Who was there in all three shifts?"},
+            {"id": "new_seller", "label": "A new sales assistant", "wrong": "The new sales assistant is you 😉"}
+          ],
+          "correct": "raincoat",
+          "right": "Right! They were there in all three shifts: click-and-collect, the price dispute and the return."
+        },
+        {
+          "type": "message",
+          "text": "👩‍💼 <b>Marina</b>: “The verdict: there were mistakes, but the team handled everything calmly and honestly. That's the Compass standard.”",
+          "button": "Final test"
+        },
+        {
+          "type": "exam",
+          "intro": "📝 <b>Final test</b>: 4 questions. No penalties — just check yourself.",
+          "questions": [
+            {
+              "question": "The price on the tag and at the till are different. What do you do?",
+              "options": [{"id": "argue", "label": "Argue with the customer"}, {"id": "senior", "label": "Call the senior"}, {"id": "self", "label": "Charge the tag price myself"}],
+              "correct": "senior",
+              "explain": "Price disputes are settled by the senior sales assistant."
+            },
+            {
+              "question": "A click-and-collect order has arrived. Where does it go?",
+              "options": [{"id": "hall", "label": "Onto the shop floor"}, {"id": "shelf", "label": "Onto the click-and-collect shelf with a yellow sticker"}, {"id": "stock", "label": "To the warehouse"}],
+              "correct": "shelf",
+              "explain": "Yellow sticker = click-and-collect: the order waits on the shelf by the till."
+            },
+            {
+              "question": "You've accepted a return. What next?",
+              "options": [{"id": "anywhere", "label": "Put it down somewhere"}, {"id": "status", "label": "Set it in CompassPro: back to sale or defective"}, {"id": "give", "label": "Hand it to the storekeeper without a note"}],
+              "correct": "status",
+              "explain": "Without a status in CompassPro, a return becomes “invisible”."
+            },
+            {
+              "question": "When are price tags changed?",
+              "options": [{"id": "end", "label": "At the end of the shift"}, {"id": "first_hour", "label": "In the first hour of the shift"}, {"id": "ask", "label": "When a customer asks"}],
+              "correct": "first_hour",
+              "explain": "Price tags are changed in the first hour, before the rush."
+            }
+          ]
+        }
+      ],
+      "facts": [
+        "Marina is the store director",
+        "Returns: set the status in CompassPro right away — back to sale or defective",
+        "The chain's mystery shopper comes unannounced — the Compass standard: calm and honest"
+      ]
+    }
+  ]
+}

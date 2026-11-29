@@ -1,0 +1,371 @@
+{
+  "order": 2,
+  "title": "First Shifts at Luna",
+  "menu_button": "☕ Luna café — first shifts",
+  "format": "shifts",
+  "release": "instant",
+  "currency": "€",
+  "roles": {
+    "shift_lead": {"title": "Shift lead", "person": "kirill"},
+    "cook": {"title": "Cook", "person": "gosha"},
+    "manager": {"title": "Manager", "person": "anna"}
+  },
+  "ranks": [
+    {"min": 0, "title": "Shift Rookie"},
+    {"min": 7, "title": "Reliable Teammate"},
+    {"min": 11, "title": "Luna Star"}
+  ],
+  "special_badges": {
+    "allergen": {"icon": "🥜", "title": "Checked the allergen"},
+    "guest": {"icon": "🕵", "title": "Spotted the mystery guest"}
+  },
+  "ui": {
+    "ask_name": "Welcome to Luna café! What's your name?",
+    "game_intro": "{name}, ahead of you are “First Shifts at Luna”: three short shifts of 5–7 minutes — just right for a break.\n\nEvery shift you'll meet a real colleague. You earn badges for finds and smart thinking — no penalties. Hints (/hint) are free.\n\n/chapters — shifts, /dossier — your dossier, /team — colleagues, /demo — another game. Let's go!",
+    "hint_note": "<i>Asking is normal — that's how we do things at Luna.</i>",
+    "debrief": "🧠 <b>Debrief</b>\n\n{verdict}\n\n{explain}\n\n📌 <b>Luna rule:</b> {rule}",
+    "traps_title": "🧠 <b>Traps of the shifts</b>",
+    "chapter_done": "Shift closed!",
+    "menu_button": "📚 All shifts",
+    "locked": "This shift is still locked 🔒 Finish the previous one first.",
+    "replay_note": "🔁 Replaying a shift: badges and dossier stay the same.",
+    "dossier_name": "Team member: {name}",
+    "dossier_empty": "Nothing yet: the dossier grows at the end of every shift.",
+    "hint_none": "Hints work inside a shift. Open /chapters",
+    "certificate": "🏅 <b>{name}</b> has completed the first shifts at Luna.\nRank: {rank}. Badges: {badges}",
+    "hr_done": "{name} has completed the first shifts ✅",
+    "team_title": "👥 <b>The Luna team</b>"
+  },
+  "people": {
+    "anna": {"emoji": "👩‍💼", "name": "Anna", "name_dat": "Anna", "role": "manager", "about": "Runs the whole café: people, the till and Luna's standards.", "traits": ["strict but fair", "loves order"]},
+    "kirill": {"emoji": "🧑‍🍳", "name": "Kirill", "name_dat": "Kirill", "role": "shift lead", "about": "Every problem on the shift goes to him.", "traits": ["jokes around", "keeps everything in his head", "hates paperwork"]},
+    "leila": {"emoji": "☕", "name": "Leila", "name_dat": "Leila", "role": "barista", "about": "Makes the coffee and writes down every order.", "traits": ["fast", "attentive", "writes everything in her notebook"]},
+    "gosha": {"emoji": "👨‍🍳", "name": "Gosha", "name_dat": "Gosha", "role": "cook", "about": "In charge of the kitchen and the desserts.", "traits": ["grumpy", "honest", "proud of his desserts"]},
+    "sasha": {"emoji": "🧑", "name": "Sasha", "name_dat": "Sasha", "role": "waiter", "about": "In his second month on the job.", "traits": ["hard-working", "always in a hurry"]}
+  },
+  "chapters": [
+    {
+      "id": "s1",
+      "title": "Shift 1. “The Missing Order”",
+      "day": "Shift 1",
+      "focus": "connection",
+      "steps": [
+        {
+          "type": "message",
+          "text": "12:40, your first shift, {name}. A guest in a grey scarf at table 9 waves at you:\n\n<i>“I ordered a latte and a cheesecake 25 minutes ago!”</i>\n\nThere's no order. Where did it go?",
+          "button": "Look around the hall"
+        },
+        {
+          "type": "explore",
+          "text": "🍽 <b>The hall and the pick-up counter</b>\n\nWhat do you examine?",
+          "items": [
+            {"id": "menu", "button": "📜 Menu", "text": "On the cover: “Luna — since 2019”."},
+            {"id": "notes", "button": "📓 Leila's notebook", "text": "“12:16 — latte ready, put it on the counter”."},
+            {
+              "id": "table6",
+              "button": "🪑 Table 6",
+              "text": "Table 6 is empty, and there's something under a napkin.",
+              "reveal": {
+                "id": "napkin",
+                "button": "Look under the napkin",
+                "text": "Under the napkin, a receipt:",
+                "secret": "“Table 6 · latte + cheesecake · 12:14 · waiter Sasha”. But the table is empty: the guests left at 12:10. A cold latte and a cheesecake are sitting on it."
+              }
+            },
+            {"id": "table9", "button": "🪑 Table 9", "text": "The number stand is upside down. Seen from the entrance, 9 looks like 6."}
+          ],
+          "done": "The picture is getting clear. But then grumbling comes from the kitchen…",
+          "button": "Listen",
+          "hint": "Look under the napkin at table 6 and check the number stand at table 9."
+        },
+        {
+          "type": "message",
+          "text": "👨‍🍳 <b>Gosha</b> from the kitchen: “Leila's dawdling again! Everything's always slow with her.”",
+          "meet": ["gosha", "leila"],
+          "button": "Find the shift lead"
+        },
+        {
+          "type": "field",
+          "text": "🤝 <b>Field task</b>\nFind the shift lead ({keeper:shift_lead}) and ask for the PIN of the waiters' tablet.",
+          "keepers": [{"role": "shift_lead", "demo": "I'm Kirill, the shift lead — bring me any problem. The tablet PIN is on the menu cover: the year Luna opened. And the code for our introduction is SHIFT."}],
+          "codes": ["SHIFT", "СМЕНА"],
+          "done": "Nice to meet you! The tablet PIN is the year Luna opened.",
+          "button": "Open the tablet"
+        },
+        {
+          "type": "lock",
+          "prompt": "🔒 <b>LunaPro → Orders</b>\n\nThe tablet asks for a PIN. Type it as a message.",
+          "passwords": ["2019"],
+          "wrong": "⛔ Wrong PIN.",
+          "success": "🔓 Order #214 · 12:14 · table 6 · latte, cheesecake · waiter Sasha · status: <b>served</b>",
+          "hint": "The PIN is the year Luna opened — it's on the menu cover."
+        },
+        {
+          "type": "choice",
+          "main": true,
+          "question": "🕵️ Why didn't the order reach the guest?",
+          "options": [
+            {"id": "leila", "label": "Leila forgot to make it", "trap": "Confirmation bias", "wrong": "Leila's notebook: latte ready at 12:16. Gosha grumbles out of habit, but the facts say otherwise."},
+            {"id": "cook", "label": "The cook was too slow", "wrong": "The cheesecake is on table 6, so it was served."},
+            {"id": "table", "label": "The number stand was upside down: Sasha read 9 as 6"},
+            {"id": "guest", "label": "The guest got confused", "wrong": "The guest is sitting at table 9 and ordered there."}
+          ],
+          "correct": "table",
+          "hint": "What does 9 look like upside down?"
+        },
+        {
+          "type": "message",
+          "auto": true,
+          "text": "Kirill turns the number stand the right way up, Leila makes a fresh latte in a minute, and the guest gets the cheesecake on the house. Sasha blushes: <i>“I was rushing and didn't double-check.”</i>",
+          "meet": ["sasha"]
+        },
+        {
+          "type": "debrief",
+          "caught": "You believed Gosha's grumbling about Leila. That's confirmation bias: we hear an opinion and then look for whatever confirms it.",
+          "avoided": "Gosha's grumbling didn't throw you off: you checked Leila's notebook and the receipt.",
+          "explain": "Gossip on a shift is loud, but the facts are in receipts and notebooks.",
+          "rule": "When taking an order, check the table number and repeat the order back to the guest."
+        }
+      ],
+      "facts": [
+        "Kirill is the shift lead — bring every problem to him",
+        "An order's path: waiter → LunaPro → bar/kitchen → pick-up counter",
+        "Always check the table number stands",
+        "Luna opened in 2019"
+      ],
+      "postcard": "⭐ <b>Guest review</b>\nGuest in a grey scarf, table 9: <i>“Long wait, but a lovely apology. 4 out of 5”</i>"
+    },
+    {
+      "id": "s2",
+      "title": "Shift 2. “An Allergen in the Dessert”",
+      "day": "Shift 2",
+      "focus": "compliance",
+      "steps": [
+        {
+          "type": "message",
+          "text": "15:20. The guest in the grey scarf asked: <i>“Are there nuts in the Moon Pie? I'm allergic.”</i> Sasha replied: <i>“No, not according to the menu.”</i>\n\nThe guest took a bite, felt the crunch of almond and put the fork down at once. No harm done, but where did the nuts come from?",
+          "button": "To the kitchen"
+        },
+        {
+          "type": "explore",
+          "text": "🍳 <b>The kitchen</b>\n\nWhat do you examine?",
+          "items": [
+            {"id": "card", "button": "📋 Pie recipe card", "text": "Moon Pie recipe card: pastry, cottage cheese, vanilla crumble. No nuts."},
+            {
+              "id": "fridge",
+              "button": "🧊 Fridge #3",
+              "text": "Dry toppings. A jar labelled in marker: “Vanilla crumble”.",
+              "reveal": {
+                "id": "jar",
+                "button": "Turn the jar around",
+                "text": "The factory label on the back says:",
+                "secret": "“ALMOND crumble”"
+              }
+            },
+            {"id": "invoice", "button": "🧾 Delivery note", "text": "Delivered the day before yesterday by supplier Sweet Yard: “Vanilla crumble out of stock, replaced with almond crumble”."},
+            {"id": "allergens", "button": "⚠️ Allergen card", "text": "The card by the till: “Moon Pie: gluten, milk”. Last updated a month ago."}
+          ],
+          "done": "Looks like you've found the trail. Meanwhile, people are whispering in the hall…",
+          "button": "Next",
+          "hint": "Turn the jar around in fridge #3."
+        },
+        {
+          "type": "message",
+          "text": "🧑 <b>Sasha</b> whispers: “Gosha's messed something up with his desserts again…”",
+          "button": "Check the deliveries"
+        },
+        {
+          "type": "lock",
+          "prompt": [
+            "💬 <b>Gosha</b>: “Deliveries are the kitchen's section. The password is the word KITCHEN plus the number of the fridge with the toppings.”",
+            "🔒 <b>LunaPro → Deliveries</b>\n\nType the password as a message."
+          ],
+          "passwords": ["KITCHEN3", "КУХНЯ3"],
+          "wrong": "⛔ Wrong password.",
+          "success": "🔓 Delivery #88, Sweet Yard: item replaced — vanilla crumble → <b>almond crumble</b>. Recipe card status: <b>not updated</b>.",
+          "hint": "KITCHEN plus the number of the fridge with the toppings."
+        },
+        {
+          "type": "choice",
+          "main": true,
+          "question": "🕵️ Where did the nuts in the pie come from?",
+          "options": [
+            {"id": "gosha", "label": "Gosha added them by mistake", "trap": "Fundamental attribution error", "wrong": "Gosha grumbles, but he isn't careless: he took the jar labelled “Vanilla”. The almond came from the supplier."},
+            {"id": "sasha", "label": "Sasha served the wrong pie", "wrong": "The guest was eating the Moon Pie."},
+            {"id": "supplier", "label": "The supplier replaced the crumble, and nobody updated the recipe card or the allergen card"}
+          ],
+          "correct": "supplier",
+          "right": "Right: the supplier swapped it, and nobody updated the recipe card.",
+          "hint": "Look at the delivery note."
+        },
+        {
+          "type": "choice",
+          "badge": "allergen",
+          "badge_first_try": true,
+          "question": "What should Sasha have done when the guest asked about nuts?",
+          "options": [
+            {"id": "menu", "label": "Answer from the menu", "wrong": "Menus and cards can be out of date."},
+            {"id": "check", "label": "Check with the kitchen and look at the allergen card"},
+            {"id": "silent", "label": "Quietly suggest another dessert", "wrong": "The guest should know the truth, and the kitchen should know there's a question."}
+          ],
+          "correct": "check",
+          "right": "Exactly: the card plus a question to the kitchen."
+        },
+        {
+          "type": "field",
+          "text": "🤝 <b>Field task</b>\nGo to the cook ({keeper:cook}) and find out how the kitchen marks allergens.",
+          "keepers": [{"role": "cook", "demo": "Finally, someone asks! Red sticker — nuts, blue — milk. I grumble a lot, but allergens are sacred. Code: STICKER."}],
+          "codes": ["STICKER", "НАКЛЕЙКА"],
+          "done": "Now you know the kitchen stickers: red — nuts, blue — milk."
+        },
+        {
+          "type": "message",
+          "auto": true,
+          "text": "Gosha relabels the jar, Anna updates the recipe card and the allergen card. The supplier gets an email: announce any substitutions in advance."
+        },
+        {
+          "type": "debrief",
+          "caught": "You immediately suspected grumpy Gosha. That's the fundamental attribution error: we explain a mistake by someone's character rather than by the circumstances.",
+          "avoided": "You didn't blame it on Gosha's character and found the real cause — the supplier's substitution.",
+          "explain": "Mistakes hide in processes more often than in people.",
+          "rule": "Allergen questions are never answered by guesswork. Check the card and ask the kitchen. Any supplier substitution — update the recipe card right away."
+        }
+      ],
+      "facts": [
+        "Gosha is the cook: red sticker — nuts, blue — milk",
+        "Allergens: the card plus a question to the kitchen",
+        "Toppings are in fridge #3"
+      ],
+      "postcard": "⭐ <b>Guest review</b>\nGuest in a grey scarf: <i>“They admitted the mistake and fixed it right away. 4 out of 5”</i>"
+    },
+    {
+      "id": "s3",
+      "title": "Shift 3. “Cash Shortfall”",
+      "day": "Shift 3",
+      "focus": "culture",
+      "steps": [
+        {
+          "type": "message",
+          "text": "22:00, closing time. The till is {currency}500 short. Sasha goes pale: <i>“I'm the new guy, they'll think it was me…”</i>",
+          "button": "Investigate"
+        },
+        {
+          "type": "explore",
+          "text": "💰 <b>The till and the back room</b>\n\nWhat do you examine?",
+          "items": [
+            {"id": "till", "button": "🧾 Till", "text": "There's {currency}500 less cash than in the report."},
+            {
+              "id": "apron",
+              "button": "🦺 Kirill's apron",
+              "text": "Kirill's apron is on a hook, and something rustles in the pocket.",
+              "reveal": {
+                "id": "pocket",
+                "button": "Check the pocket",
+                "text": "A note in Kirill's handwriting:",
+                "secret": "“Table 9 — refund {currency}500 for the cold latte”"
+              }
+            },
+            {"id": "reviews", "button": "📖 Guest book", "text": "The last entry is from the guest in the grey scarf: “Thank you for refunding the spoiled order!”"},
+            {"id": "log", "button": "📒 Shift log", "text": "Sasha signed the cash handover at 18:00. Everything matched."}
+          ],
+          "done": "Clues collected. Now close the shift in LunaPro.",
+          "button": "Close the shift",
+          "hint": "Check the apron pocket."
+        },
+        {
+          "type": "lock",
+          "prompt": "🔒 <b>LunaPro → Close shift</b>\n\nTo close the shift, enter the amount of the discrepancy (numbers only).",
+          "passwords": ["500"],
+          "wrong": "⛔ That amount doesn't match the report.",
+          "success": "🔓 Refunds this shift: <b>0</b>. Cash: <b>−{currency}500</b>.",
+          "hint": "How much is missing from the till?"
+        },
+        {
+          "type": "choice",
+          "main": true,
+          "question": "🕵️ Where did the {currency}500 go?",
+          "options": [
+            {"id": "sasha", "label": "Sasha took it", "trap": "“New guy” stereotype", "wrong": "At 18:00 Sasha's cash matched, and the money went to the guest at table 9."},
+            {"id": "leila", "label": "Leila made a mistake", "wrong": "Leila doesn't work the till."},
+            {"id": "kirill", "label": "Kirill refunded the guest in cash but didn't put the refund through the till"}
+          ],
+          "correct": "kirill",
+          "hint": "Who was the money refunded to?"
+        },
+        {
+          "type": "field",
+          "text": "🤝 <b>Field task</b>\nGo to the manager ({keeper:manager}) and explain how to close the discrepancy.",
+          "keepers": [{"role": "manager", "demo": "Thank you for figuring it out instead of blaming someone. Kirill, refunds go through the till. I'm Anna, the manager. Code: HONESTY."}],
+          "codes": ["HONESTY", "ЧЕСТНОСТЬ"],
+          "meet": ["anna"],
+          "done": "Anna knows. Now the refund just needs to go through."
+        },
+        {
+          "type": "message",
+          "auto": true,
+          "text": "Kirill puts the refund through retroactively and laughs: <i>“Paperwork again!”</i> The till balances."
+        },
+        {
+          "type": "debrief",
+          "caught": "You suspected Sasha because he's new. That's a stereotype: we judge by status, not by facts.",
+          "avoided": "You didn't pin the blame on the new guy and found Kirill's note.",
+          "explain": "Newcomers are suspected first. Remember that when someone else is the newcomer.",
+          "rule": "Every refund goes only through the till, signed by the shift lead.",
+          "button": "Next"
+        },
+        {
+          "type": "choice",
+          "badge": "guest",
+          "question": "🕵 Anna: “Today our shift was checked by the chain's mystery guest. Who was it?”",
+          "options": [
+            {"id": "scarf", "label": "The guest in the grey scarf"},
+            {"id": "courier", "label": "The delivery courier", "wrong": "The courier was only here for a minute. Who was there in all three shifts?"},
+            {"id": "table6", "label": "The guest at table 6", "wrong": "The table 6 guests left back in the first shift, at 12:10."}
+          ],
+          "correct": "scarf",
+          "right": "Right! He was there in all three shifts: waited for a latte, asked about nuts and left a review about the refund."
+        },
+        {
+          "type": "message",
+          "text": "👩‍💼 <b>Anna</b>: “The mystery guest's verdict: the shift made mistakes but fixed everything honestly. That's the Luna standard.”",
+          "button": "Final test"
+        },
+        {
+          "type": "exam",
+          "intro": "📝 <b>Final test</b>: 4 questions. No penalties — just check yourself.",
+          "questions": [
+            {
+              "question": "A guest asks about nuts. What do you do?",
+              "options": [{"id": "menu", "label": "Answer from the menu"}, {"id": "check", "label": "Check the card and ask the kitchen"}, {"id": "other", "label": "Suggest another dessert"}],
+              "correct": "check",
+              "explain": "Cards and menus go out of date — always check allergens with the kitchen."
+            },
+            {
+              "question": "How do you avoid mixing up tables?",
+              "options": [{"id": "eye", "label": "Remember by sight"}, {"id": "repeat", "label": "Check the number stand and repeat the order"}, {"id": "barista", "label": "Ask the barista"}],
+              "correct": "repeat",
+              "explain": "A number stand can be upside down — check it and repeat the order to the guest."
+            },
+            {
+              "question": "You refunded a guest. What next?",
+              "options": [{"id": "nothing", "label": "Nothing"}, {"id": "till", "label": "Put the refund through the till and tell the shift lead"}, {"id": "napkin", "label": "Write it on a napkin"}],
+              "correct": "till",
+              "explain": "A refund that bypasses the till turns into a shortfall at closing."
+            },
+            {
+              "question": "A guest is unhappy. Who do you go to?",
+              "options": [{"id": "cook", "label": "The cook"}, {"id": "lead", "label": "The shift lead"}, {"id": "self", "label": "Handle it myself"}],
+              "correct": "lead",
+              "explain": "The shift lead handles all guest problems."
+            }
+          ]
+        }
+      ],
+      "facts": [
+        "Anna is the manager",
+        "Every refund goes through the till, signed by the shift lead",
+        "The chain's mystery guest comes unannounced — the Luna standard: if you make a mistake, fix it honestly"
+      ]
+    }
+  ]
+}

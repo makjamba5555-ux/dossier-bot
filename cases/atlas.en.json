@@ -1,95 +1,69 @@
 {
+  "order": 1,
   "title": "Newcomer's Week at Atlas",
+  "menu_button": "🏢 Atlas office — newcomer's week",
+  "format": "week",
   "release": "instant",
-  "scoring": {
-    "start": 100,
-    "hint": 5,
-    "wrong": 2,
-    "exam_wrong": 4,
-    "ranks": [
-      {
-        "min": 90,
-        "title": "Senior Detective"
-      },
-      {
-        "min": 70,
-        "title": "Detective"
-      },
-      {
-        "min": 0,
-        "title": "Trainee Detective"
-      }
-    ]
+  "currency": "",
+  "roles": {
+    "buddy": {
+      "title": "The newcomer's mentor",
+      "person": "dima"
+    },
+    "it": {
+      "title": "Who issues equipment and access",
+      "person": "mark"
+    },
+    "veteran": {
+      "title": "Who has worked here for more than 5 years",
+      "person": "irina"
+    },
+    "other_dept": {
+      "title": "A colleague from another department",
+      "person": "vera"
+    },
+    "lunch": {
+      "title": "Who knows the best place for lunch",
+      "person": "olga"
+    },
+    "lead": {
+      "title": "A manager or director who'll be at the Friday get-together",
+      "person": "pavel"
+    }
   },
-  "styles": [
+  "ranks": [
     {
-      "max_traps": 0,
-      "title": "Cool-headed analyst: facts come first"
+      "min": 0,
+      "title": "Atlas Detective"
     },
     {
-      "max_traps": 2,
-      "title": "Detective with a gut feeling: you trust people but check the facts"
+      "min": 10,
+      "title": "Senior Detective"
     },
     {
-      "max_traps": 5,
-      "title": "Team player: you believe in people — and now you know where to check"
+      "min": 16,
+      "title": "Atlas Legend"
     }
   ],
+  "special_badges": {
+    "phish": {
+      "icon": "🛡",
+      "title": "Spotted the phishing"
+    },
+    "safe": {
+      "icon": "🔐",
+      "title": "Opened the Ghost's safe"
+    }
+  },
   "ui": {
     "ask_name": "Welcome to Atlas! What's your name?",
-    "name_invalid": "A bit shorter, please — just the name I should call you.",
-    "game_intro": "{name}, welcome to “Newcomer's Week at Atlas”: five days, five investigations.\n\nYou start with {score} points. A hint (/hint) costs {hint_cost}, a wrong answer costs {wrong_cost}, a mistake in the final test costs {exam_cost}.\n\n/chapters — chapters, /dossier — your dossier, /team — your colleagues. Let's go!",
-    "next": "Next ▶️",
-    "chapter_header": "📖 <b>{title}</b>\n<i>{day}</i>",
-    "facts_title": "📁 <b>Added to your dossier:</b>",
-    "chapter_done": "Chapter complete! Points: <b>{score}</b>.",
-    "next_chapter_button": "▶️ {title}",
-    "menu_button": "📚 All chapters",
-    "menu_title": "📚 <b>Newcomer's Week at Atlas</b>\n✅ done · ▶️ available · 🔒 locked",
-    "menu_line": "{icon} {title} — {day} · {focus}",
-    "locked": "This chapter is still locked 🔒 Finish the previous one first.",
-    "replay_note": "🔁 Replaying a chapter: points and dossier stay the same.",
-    "penalty": "<i>−{n} {points}</i>",
-    "points_forms": [
-      "point",
-      "points"
-    ],
-    "hint_none": "Hints work inside a chapter. Open /chapters",
-    "hint_missing": "No hint for this step — you've got this!",
-    "wrong_default": "Not quite. Try again.",
-    "use_buttons": "Use the buttons under the messages. Stuck? /hint (−{hint_cost})",
-    "start_existing": "{name}, you already have progress. Continue or start over? Starting over resets your points and dossier.",
-    "continue_button": "▶️ Continue",
-    "reset_button": "🔄 Start over",
-    "dossier_title": "📁 <b>DOSSIER</b>",
-    "dossier_name": "Detective: {name}",
-    "dossier_score": "Points: <b>{score}</b>",
-    "dossier_empty": "Nothing yet: the dossier grows at the end of every chapter.",
-    "postcards_title": "✉️ <b>The Ghost's postcards</b>",
-    "exam_counter": "📝 Question {n} of {total}",
-    "exam_right": "✅ Correct!",
-    "exam_wrong": "❌ Wrong. The right answer: {answer}",
-    "exam_result": "Test finished: {right} of {total}.",
-    "final_title": "📁 <b>FINAL DOSSIER</b>",
-    "final_score": "Points: <b>{score}/100</b>\nRank: <b>{rank}</b>",
-    "certificate": "🏅 <b>{name}</b> has completed a week of investigations at Atlas.\nRank: {rank}. Points: {score}/100",
-    "restart_button": "🔄 Play again",
-    "focus": {
-      "connection": "People",
-      "compliance": "Rules",
-      "clarification": "Roles",
-      "culture": "Culture"
-    },
+    "game_intro": "{name}, ahead of you is “Newcomer's Week at Atlas”: five days, five investigations, one chapter a day (15–20 minutes).\n\nEvery day you'll meet a real colleague. You earn badges for finds and smart thinking — no penalties. Hints (/hint) are free.\n\n/chapters — chapters, /dossier — your dossier, /team — colleagues, /demo — another game. Let's go!",
+    "hint_note": "<i>Asking is normal — that's how we do things at Atlas.</i>",
     "debrief": "🧠 <b>Debrief</b>\n\n{verdict}\n\n{explain}\n\n📌 <b>Atlas rule:</b> {rule}",
-    "person_card": "{emoji} <b>{name}</b>, {role}\n{about}\n<i>Traits: {traits}</i>",
-    "team_title": "👥 <b>The Atlas team</b>",
-    "team_empty": "You haven't met anyone yet. Start the game: /chapters",
-    "team_added": "👥 New cards in /team: {names}",
-    "style_line": "Play style: <b>{style}</b>",
-    "style_note": "<i>This is a play style, not a psychological test.</i>",
     "traps_title": "🧠 <b>Traps of the week</b>",
-    "trap_caught": "⚠️ {trap} — caught",
-    "trap_avoided": "✅ {trap} — avoided"
+    "certificate": "🏅 <b>{name}</b> has completed a week of investigations at Atlas.\nRank: {rank}. Badges: {badges}",
+    "hr_done": "{name} has completed newcomer's week ✅",
+    "team_title": "👥 <b>The Atlas team</b>"
   },
   "people": {
     "irina": {
@@ -101,7 +75,8 @@
         "punctual",
         "caring",
         "plans everything ahead"
-      ]
+      ],
+      "name_dat": "Irina"
     },
     "mark": {
       "emoji": "👨‍💻",
@@ -112,7 +87,8 @@
         "calm",
         "a man of few words",
         "loves rules"
-      ]
+      ],
+      "name_dat": "Mark"
     },
     "olga": {
       "emoji": "👩‍💼",
@@ -123,7 +99,8 @@
         "life of the party",
         "emotional",
         "always in a hurry"
-      ]
+      ],
+      "name_dat": "Olga"
     },
     "timur": {
       "emoji": "🧑‍🚀",
@@ -134,7 +111,8 @@
         "idea generator",
         "energetic",
         "forgets formalities"
-      ]
+      ],
+      "name_dat": "Timur"
     },
     "vera": {
       "emoji": "👩‍🎨",
@@ -145,7 +123,8 @@
         "quiet",
         "attentive",
         "avoids arguments"
-      ]
+      ],
+      "name_dat": "Vera"
     },
     "pavel": {
       "emoji": "🎩",
@@ -156,6 +135,19 @@
         "curious",
         "loves games",
         "loves traditions"
+      ],
+      "name_dat": "Pavel"
+    },
+    "dima": {
+      "emoji": "🧑‍🏫",
+      "name": "Dima Nosov",
+      "name_dat": "Dima",
+      "role": "newcomer's mentor",
+      "about": "Helps newcomers settle in during their first week. Ask him anything.",
+      "traits": [
+        "friendly",
+        "always reachable",
+        "explains things simply"
       ]
     }
   },
@@ -169,12 +161,12 @@
       "steps": [
         {
           "type": "message",
-          "text": "{name}, it's Monday, 9:00 a.m., your first day at work. On the desk by the window there's a gift box: a company mug, a notebook and an unsigned note:\n\n<i>“Welcome! Find me before lunch and you'll learn the office's biggest secret.”</i>\n\nWhich of your colleagues left the gift? Start by examining the desk.",
+          "text": "{name}, it's Monday, 9:00 a.m., your first day at work. On the desk by the window there's a gift box: a company mug, a notebook and an unsigned note:\n\n<i>“Welcome! Find me before lunch and you'll learn the office's biggest secret.”</i>\n\nWhich of your colleagues left the gift?",
           "button": "Examine the desk"
         },
         {
           "type": "explore",
-          "text": "🪟 <b>The desk by the window</b>\n\nThere are three things on the desk. What do you examine?",
+          "text": "🪟 <b>The newcomer's desk</b>\n\nThere are three things on the desk. What do you examine?",
           "items": [
             {
               "id": "mug",
@@ -183,7 +175,7 @@
               "reveal": {
                 "id": "under_mug",
                 "button": "Lift the mug",
-                "text": "Under the mug there's a folded slip of paper:",
+                "text": "Under the mug there's a slip of paper:",
                 "secret": "“Hint: I've worked here longer than anyone else you'll meet today.”"
               }
             },
@@ -201,6 +193,25 @@
           "done": "Looks like there's nothing else on the desk. Time to find out who works here.",
           "button": "Meet your colleagues",
           "hint": "Examine every item, and don't forget to lift the mug."
+        },
+        {
+          "type": "field",
+          "text": "🤝 <b>Field task</b>\nMeet your mentor ({keeper:buddy}) — they'll give you the team list.",
+          "keepers": [
+            {
+              "role": "buddy",
+              "demo": "Hi! I'm Dima, your mentor this week. Come to me with any question. Code: FRIEND"
+            }
+          ],
+          "codes": [
+            "FRIEND",
+            "ДРУГ"
+          ],
+          "done": "Mentor found! He's giving you the team list.",
+          "button": "Meet the team",
+          "meet": [
+            "dima"
+          ]
         },
         {
           "type": "message",
@@ -259,17 +270,18 @@
             {
               "id": "mark",
               "label": "Mark",
-              "wrong": "The charger with the “M.” sticker is a false lead. Mark is working from home today, and his last portal login was yesterday evening. Try again.",
+              "wrong": "The charger with the “M.” sticker is a false lead. Mark is working from home today, and his last portal login was yesterday evening.",
               "trap": "Confirmation bias"
             },
             {
               "id": "olga",
               "label": "Olga",
-              "wrong": "Olga has been with clients since morning, and she's been at Atlas for 4 years — not the longest. Try again."
+              "wrong": "Olga has been with clients since morning, and she's been at the company 4 years — not the longest."
             }
           ],
           "correct": "irina",
-          "hint": "Who has been at Atlas the longest? And who was in the office at 8:15?"
+          "hint": "Who has been at Atlas the longest? And who was in the office at 8:15?",
+          "main": true
         },
         {
           "type": "message",
@@ -281,16 +293,16 @@
           "caught": "You blamed Mark first. That's confirmation bias: we see the letter “M.” on the charger, and from then on we only notice what confirms our first guess.",
           "avoided": "The charger with the “M.” didn't throw you off. You resisted confirmation bias: when the first clue “explains everything”, we stop looking for the rest.",
           "explain": "In a new team it's easy to label someone based on a single detail. Collect the facts first, then draw conclusions.",
-          "rule": "Not sure who's responsible for what? Open /team or ask Irina."
+          "rule": "Not sure who's responsible for what? Open /team or ask your mentor."
         }
       ],
       "facts": [
-        "Your desk is by the window",
-        "Laptop and access — Mark Lebedev (IT)",
-        "Vacation and paperwork — Irina Sokolova (HR, 6 years at Atlas)",
-        "Clients and meetings — Olga Kravets (sales)",
-        "Meeting room “Orion-3” — 3rd floor",
-        "Coffee machine on the 3rd floor: press two buttons at once ☕"
+        "Company: Atlas, your desk is by the window",
+        "Laptop and access — Mark Lebedev",
+        "Vacation and paperwork — Irina Sokolova",
+        "Clients and meetings — Olga Kravets",
+        "Mentor — Dima Nosov",
+        "Meeting room “Orion-3” — 3rd floor"
       ],
       "postcard": "✉️ There's one more postcard on your desk — green ink, no signature:\n\n<i>“A good start. Remember how many years Irina has worked at Atlas. It will come in handy. — The Ghost of Atlas”</i>"
     },
@@ -390,7 +402,8 @@
           ],
           "correct": "timur",
           "right": "Right! Between 7:58 and 8:20 only Timur entered the lab — even though he said he hadn't.",
-          "hint": "Compare the entries and exits with the time the station went empty."
+          "hint": "Compare the entries and exits with the time the station went empty.",
+          "main": true
         },
         {
           "type": "choice",
@@ -425,11 +438,25 @@
           "text": "The prototype is in Orion-3, connected to the screen. Timur blushes: <i>“The director asked me to start early. I grabbed the prototype and in the rush forgot about the request — and that I'd said I hadn't been to the lab.”</i>"
         },
         {
+          "type": "field",
+          "text": "🤝 <b>Field task</b>\nFile the prototype request retroactively. Find the person who issues equipment ({keeper:it}) and get the request number.",
+          "keepers": [
+            {
+              "role": "it",
+              "demo": "Equipment — that's me. Done: request 207. Next time, go straight to AtlasNet."
+            }
+          ],
+          "codes": [
+            "207"
+          ],
+          "done": "Request 207 is filed. Now the prototype is checked out to Timur by the book."
+        },
+        {
           "type": "debrief",
           "caught": "You suspected Vera. That's anchoring: the first fact (“Vera was the last to touch the prototype”) becomes an anchor, and we fit everything else around it.",
           "avoided": "You didn't get stuck on the first fact, “Vera was the last to touch the prototype”, and you checked the log. That's how you beat anchoring.",
           "explain": "A second trap was at work here too — the halo effect: you want to take an energetic project lead at his word. But the access log showed that Timur was in the lab.",
-          "rule": "Equipment — only via a request in AtlasNet → Equipment."
+          "rule": "Equipment — only via a request in AtlasNet → Equipment. Otherwise the whole office ends up looking for it."
         }
       ],
       "facts": [
@@ -485,7 +512,13 @@
           ],
           "done": "Looks like that's everything. Now — the tracker.",
           "button": "Check the tracker",
-          "hint": "Look under the monitor and in the bag."
+          "hint": "Look under the monitor and in the bag.",
+          "required": [
+            "monitor",
+            "phone",
+            "bag",
+            "notebook"
+          ]
         },
         {
           "type": "lock",
@@ -528,7 +561,8 @@
           ],
           "correct": "stranger",
           "right": "Right: a stranger logged in as Olga — from Warsaw, on an iPhone.",
-          "hint": "Compare the time of the change with Olga's flight."
+          "hint": "Compare the time of the change with Olga's flight.",
+          "main": true
         },
         {
           "type": "choice",
@@ -556,14 +590,38 @@
         {
           "type": "message",
           "auto": true,
-          "text": "You tell Mark. He blocks the login from Warsaw, and Timur moves the deadline back to Friday.\n\n📌 Atlas rules:\n— only the project lead changes task deadlines;\n— noticed a strange login? Message Mark right away and change your password;\n— never write passwords on stickers."
+          "text": "You tell Mark. He blocks the login from Warsaw, and Timur moves the deadline back to Friday."
+        },
+        {
+          "type": "field",
+          "text": "🤝 <b>Field task: “Find someone who…”</b>\nFind three colleagues. Each will say one word, and together they make the Atlas motto:\n— someone who's worked here for more than 5 years ({keeper:veteran});\n— someone from another department ({keeper:other_dept});\n— someone who knows the best place for lunch ({keeper:lunch}).",
+          "keepers": [
+            {
+              "role": "veteran",
+              "demo": "6 years at Atlas! My word is TOGETHER."
+            },
+            {
+              "role": "other_dept",
+              "demo": "I'm from design. My word is WE ARE."
+            },
+            {
+              "role": "lunch",
+              "demo": "Lunch — only at Luna! My word is STRONGER."
+            }
+          ],
+          "codes": [
+            "TOGETHER WE ARE STRONGER",
+            "ВМЕСТЕ МЫ СИЛЬНЕЕ"
+          ],
+          "done": "The Atlas motto is complete: “Together we are stronger”!",
+          "any_order": true
         },
         {
           "type": "debrief",
           "caught": "You decided Olga moved the deadline herself. That's the fundamental attribution error: we explain an event by a person's character (“she's always rushing and mixing things up”) rather than by the circumstances.",
           "avoided": "You didn't blame it all on Olga's character, even though she's emotional and writes in caps. You checked the circumstances: the flight, the device, the login city.",
           "explain": "When something goes wrong, first check what happened — and only then who's to blame.",
-          "rule": "Only the project lead changes task deadlines. Strange login — go to Mark right away."
+          "rule": "Only the project lead changes task deadlines. Strange login — go to Mark right away. Never write passwords on stickers."
         }
       ],
       "facts": [
@@ -613,7 +671,12 @@
           ],
           "done": "All emails read. Now mark which ones are real and which are phishing.",
           "button": "Label the emails",
-          "hint": "Open all three emails and the details of the second one."
+          "hint": "Open all three emails and the details of the second one.",
+          "required": [
+            "mail1",
+            "mail2",
+            "mail3"
+          ]
         },
         {
           "type": "classify",
@@ -647,7 +710,8 @@
           ],
           "done": "All emails labeled correctly! The fake should go to Mark.",
           "button": "Report phishing",
-          "hint": "Compare the sender addresses letter by letter."
+          "hint": "Compare the sender addresses letter by letter.",
+          "badge": "phish"
         },
         {
           "type": "lock",
@@ -681,12 +745,28 @@
             }
           ],
           "correct": "forward",
-          "right": "Right! Don't touch the link — send the email to Mark."
+          "right": "Right! Don't touch the link — send the email to Mark.",
+          "main": true
         },
         {
           "type": "message",
           "auto": true,
           "text": "Mark: <i>“Report received. The fake domain is blocked, and Olga now has two-factor authentication. The intruder was an outsider — none of our people were involved. The link led to the same place the login to Olga's account came from — Warsaw.”</i>"
+        },
+        {
+          "type": "field",
+          "text": "🤝 <b>Field task</b>\nHand the fake email to IT in person: go to {keeper:it} and show it.",
+          "keepers": [
+            {
+              "role": "it",
+              "demo": "Thanks for not opening the link. You're our shield now. Code: SHIELD"
+            }
+          ],
+          "codes": [
+            "SHIELD",
+            "ЩИТ"
+          ],
+          "done": "Mark has taken the email. You're the shield of Atlas now."
         },
         {
           "type": "debrief",
@@ -776,7 +856,8 @@
           ],
           "correct": "pavel",
           "right": "Looks like it! Now open the safe.",
-          "hint": "Whose office is this, and what's in the desk drawer?"
+          "hint": "Whose office is this, and what's in the desk drawer?",
+          "main": true
         },
         {
           "type": "lock",
@@ -786,7 +867,8 @@
           ],
           "wrong": "⛔ Wrong code. Check /dossier — the Ghost's postcards are collected there.",
           "success": "🔓 Click! The safe is open.",
-          "hint": "6 years, 2014, 6:30, one email — in that order."
+          "hint": "6 years, 2014, 6:30, one email — in that order.",
+          "badge": "safe"
         },
         {
           "type": "message",
@@ -794,6 +876,21 @@
           "meet": [
             "pavel"
           ]
+        },
+        {
+          "type": "field",
+          "text": "🤝 <b>Field task</b>\nTell the team at the Friday pizza who the Ghost is — let it be your first toast. Find {keeper:lead}.",
+          "keepers": [
+            {
+              "role": "lead",
+              "demo": "You unmasked me in front of everyone! Welcome to the team. The last word of the week is PIZZA."
+            }
+          ],
+          "codes": [
+            "PIZZA",
+            "ПИЦЦА"
+          ],
+          "done": "Toast made! One last thing — the debrief and the final test."
         },
         {
           "type": "debrief",
@@ -805,7 +902,7 @@
         },
         {
           "type": "exam",
-          "intro": "📝 <b>Final test</b>: 5 questions. Answers count immediately, no retries.",
+          "intro": "📝 <b>Final test</b>: 5 questions. No penalties — just check yourself.",
           "questions": [
             {
               "question": "Your laptop isn't working. Who do you go to?",
@@ -823,7 +920,8 @@
                   "label": "Olga"
                 }
               ],
-              "correct": "mark"
+              "correct": "mark",
+              "explain": "Laptops and access are Mark's job."
             },
             {
               "question": "You need to borrow equipment. How?",
@@ -841,7 +939,8 @@
                   "label": "Ask in the chat"
                 }
               ],
-              "correct": "request"
+              "correct": "request",
+              "explain": "Equipment is issued only via a request in AtlasNet → Equipment."
             },
             {
               "question": "Which address is real?",
@@ -859,7 +958,8 @@
                   "label": "@atlas-mail.example"
                 }
               ],
-              "correct": "real"
+              "correct": "real",
+              "explain": "The fake address has a capital I instead of an l."
             },
             {
               "question": "Who changes task deadlines?",
@@ -877,7 +977,8 @@
                   "label": "The director"
                 }
               ],
-              "correct": "pm"
+              "correct": "pm",
+              "explain": "Only the project lead changes task deadlines."
             },
             {
               "question": "An email asks for your password. What do you do?",
@@ -895,7 +996,8 @@
                   "label": "Forward it to Mark"
                 }
               ],
-              "correct": "forward"
+              "correct": "forward",
+              "explain": "IT never asks for a password — forward such emails to Mark."
             }
           ]
         }
